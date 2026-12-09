@@ -86,6 +86,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+@layer components {
 /* chunky arcade card: border plus hard offset shadow */
 .arcade {
   background: var(--card);
@@ -151,6 +152,8 @@ body {
     linear-gradient(150deg, var(--grid) 1px, transparent 1px);
   background-size: 28px 16px;
 }
+}
+
 .scroll-thin::-webkit-scrollbar {
   width: 6px;
   height: 6px;

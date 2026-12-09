@@ -251,7 +251,24 @@ export default function Learn() {
       </div>
 
       {/* centre */}
-      <section className="flex min-h-0 flex-col gap-3 p-3 lg:p-4">
+      <section className="flex min-h-0 min-w-0 flex-col gap-3 p-3 lg:p-4">
+        <select
+          className="arcade-sm px-3 py-2 text-sm font-bold lg:hidden"
+          value={lesson.id}
+          onChange={(e) => nav(lessonPath(e.target.value))}
+          aria-label={t('learn.course')}
+        >
+          {MODULES.map((m, mi) => (
+            <optgroup key={m.id} label={`${mi + 1}. ${m.title}`}>
+              {m.lessons.map((l) => (
+                <option key={l.id} value={l.id}>
+                  {state.lessons[l.id] ? '✓ ' : ''}
+                  {l.title}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
         <div className="arcade flex min-h-0 flex-1 flex-col p-4 lg:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
@@ -291,19 +308,6 @@ export default function Learn() {
                 {paused ? <Play size={13} /> : <Pause size={13} />} <span className="hidden sm:inline">{paused ? t('learn.play') : t('learn.pause')}</span>
               </button>
             </div>
-            {step.note && (
-              <motion.div key={step.note.title + stepIdx} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="arcade-sm absolute top-[76px] left-3 z-10 hidden max-w-[290px] p-3 md:block">
-                <div className="mb-1.5 border-b border-line pb-1 text-[10px] font-bold tracking-widest text-ink-soft uppercase">{step.note.title}</div>
-                {step.note.lines.map((l, i) => (
-                  <div
-                    key={i}
-                    className={`rounded px-1.5 py-0.5 text-[12px] ${l.tone === 'good' ? 'bg-mint font-bold' : l.tone === 'bad' ? 'bg-rose font-bold' : l.tone === 'warn' ? 'bg-lemon font-bold' : ''}`}
-                  >
-                    {l.text}
-                  </div>
-                ))}
-              </motion.div>
-            )}
             <div className="absolute inset-0 pt-12">
               <SceneHost key={`${lesson.id}-${sceneType}-${replayKey}-${sceneType === lesson.scene ? 'same' : stepIdx}`} type={sceneType} s={sceneProps} paused={paused} label={step.title} />
             </div>
@@ -341,7 +345,7 @@ export default function Learn() {
       </section>
 
       {/* right */}
-      <aside className="flex min-h-0 flex-col gap-3 p-3 lg:py-4 lg:pr-4 lg:pl-0">
+      <aside className="flex min-h-0 min-w-0 flex-col gap-3 p-3 lg:py-4 lg:pr-4 lg:pl-0">
         <div className="arcade flex min-h-0 flex-1 flex-col p-5">
           <AnimatePresence mode="wait">
             {quizMode ? (
@@ -364,6 +368,19 @@ export default function Learn() {
                     </p>
                   ))}
                 </div>
+                {step.note && (
+                  <div className="arcade-sm mt-4 p-3">
+                    <div className="mb-1.5 border-b border-line pb-1 text-[10px] font-bold tracking-widest text-ink-soft uppercase">{step.note.title}</div>
+                    {step.note.lines.map((l, i) => (
+                      <div
+                        key={i}
+                        className={`my-0.5 rounded px-1.5 py-0.5 text-[12px] text-ink ${l.tone === 'good' ? 'bg-mint font-bold' : l.tone === 'bad' ? 'bg-rose font-bold' : l.tone === 'warn' ? 'bg-lemon font-bold' : ''}`}
+                      >
+                        {l.text}
+                      </div>
+                    ))}
+                  </div>
+                )}
                 {stepIdx === total - 1 && lesson.next && (
                   <div className="arcade-sm mt-4 flex gap-3 p-3 text-xs">
                     <ArrowRight size={16} className="mt-0.5 shrink-0" />

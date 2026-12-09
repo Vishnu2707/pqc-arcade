@@ -471,12 +471,11 @@ export function MoscaScene({ s }: { s: SceneProps }) {
           <Label x={x0 + i * scale} y={400} size={11} color="var(--ink-soft)">{`+${i}`}</Label>
         </g>
       ))}
-      <motion.rect x={x0} y={140} height={48} rx={8} fill="var(--sky)" stroke="var(--ink)" strokeWidth={2} initial={{ width: 0 }} animate={{ width: y * scale }} transition={{ duration: 0.7, ease }} />
-      <Label x={x0 + 10} y={170} anchor="start" size={13} weight={700}>{`y: migrate ${y}y`}</Label>
-      <motion.rect x={x0 + y * scale} y={140} height={48} rx={8} fill="var(--peach)" stroke="var(--ink)" strokeWidth={2} initial={{ width: 0 }} animate={{ width: x * scale }} transition={{ duration: 0.7, delay: 0.3, ease }} />
-      <Label x={x0 + y * scale + 10} y={170} anchor="start" size={13} weight={700}>{`x: data must stay secret ${x}y`}</Label>
-      <motion.rect x={x0} y={240} height={48} rx={8} fill="var(--lilac)" stroke="var(--ink)" strokeWidth={2} initial={{ width: 0 }} animate={{ width: z * scale }} transition={{ duration: 0.7, delay: 0.5, ease }} />
-      <Label x={x0 + 10} y={270} anchor="start" size={13} weight={700}>{`z: until a CRQC ${z}y`}</Label>
+      <motion.rect x={x0} y={140} height={44} rx={8} fill="var(--sky)" stroke="var(--ink)" strokeWidth={2} initial={{ width: 0 }} animate={{ width: y * scale }} transition={{ duration: 0.7, ease }} />
+      <motion.rect x={x0 + y * scale} y={140} height={44} rx={8} fill="var(--peach)" stroke="var(--ink)" strokeWidth={2} initial={{ width: 0 }} animate={{ width: x * scale }} transition={{ duration: 0.7, delay: 0.3, ease }} />
+      <Label x={x0} y={130} anchor="start" size={13} weight={700}>{`y: migrate (${y}y)  +  x: data stays secret (${x}y)`}</Label>
+      <motion.rect x={x0} y={250} height={44} rx={8} fill="var(--lilac)" stroke="var(--ink)" strokeWidth={2} initial={{ width: 0 }} animate={{ width: z * scale }} transition={{ duration: 0.7, delay: 0.5, ease }} />
+      <Label x={x0} y={240} anchor="start" size={13} weight={700}>{`z: years until a CRQC (${z}y)`}</Label>
       <line x1={x0 + z * scale} y1={110} x2={x0 + z * scale} y2={380} stroke={PALETTE.bad} strokeWidth={3} />
       <Pill x={x0 + z * scale} y={112} tone="bad" size={12}>CRQC?</Pill>
       {danger && (

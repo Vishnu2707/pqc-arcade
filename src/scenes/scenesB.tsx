@@ -104,7 +104,7 @@ export function PeriodScene({ s }: { s: SceneProps }) {
   const sy = 280 / N;
   return (
     <g>
-      <Card x={40} y={20} w={250} title={`N = ${N}`} lines={[{ text: `a = ${a}` }, { text: `f(x) = ${a}ˣ mod ${N}` }]} />
+      <Card x={40} y={436} w={250} title={`N = ${N}`} lines={[{ text: `a = ${a}` }, { text: `f(x) = ${a}ˣ mod ${N}` }]} />
       {st === 0 && (
         <g>
           <Pill x={600} y={130}>{`N = ${N} = ? × ?`}</Pill>

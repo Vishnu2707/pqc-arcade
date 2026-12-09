@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Download, Share2, X } from 'lucide-react';
 import { LinkedInIcon } from './icons';
@@ -63,6 +63,12 @@ export default function BadgeModal() {
   const { t } = useI18n();
   const badge = badgeModal ? BADGE_BY_ID.get(badgeModal) : undefined;
   const earned = badge ? state.badges[badge.id] : undefined;
+  useEffect(() => {
+    if (!badgeModal) return;
+    const h = (e: KeyboardEvent) => e.key === 'Escape' && closeBadge();
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [badgeModal, closeBadge]);
   return (
     <AnimatePresence>
       {badge && (

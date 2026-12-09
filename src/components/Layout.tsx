@@ -51,8 +51,8 @@ function SearchBox() {
     return out.slice(0, 8);
   }, [q]);
   return (
-    <div className="relative hidden lg:block">
-      <div className="arcade-sm flex w-64 items-center gap-2 px-3 py-1.5 xl:w-72">
+    <div className="relative hidden xl:block">
+      <div className="arcade-sm flex w-52 items-center gap-2 px-3 py-1.5 2xl:w-72">
         <Search size={15} className="text-ink-soft" />
         <input
           ref={ref}
@@ -98,8 +98,8 @@ function LangPicker() {
       <Globe size={15} />
       <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="cursor-pointer bg-transparent text-xs font-bold outline-none" aria-label={t('lang.label')}>
         {LANGS.map((l) => (
-          <option key={l.code} value={l.code} className="bg-card text-ink">
-            {l.short} · {l.label}
+          <option key={l.code} value={l.code} className="bg-card text-ink" title={l.label}>
+            {l.short}
           </option>
         ))}
       </select>
@@ -159,7 +159,7 @@ export default function Layout() {
               PQC <span className="rounded bg-mint px-1 py-0.5 text-mint-ink">ARCADE</span>
             </span>
           </Link>
-          <nav className="mx-auto flex items-center gap-1 overflow-x-auto" aria-label="Main">
+          <nav className="mx-auto hidden min-w-0 items-center gap-1 overflow-x-auto sm:flex" aria-label="Main">
             {nav.map((n) => (
               <NavLink
                 key={n.to}
@@ -175,7 +175,7 @@ export default function Layout() {
               </NavLink>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:ml-0 sm:gap-2">
             <SearchBox />
             <LangPicker />
             <button className="arcade-sm p-1.5" onClick={() => setDark(!dark)} aria-label={t('theme.toggle')} title={t('theme.toggle')}>
@@ -211,6 +211,15 @@ export default function Layout() {
           </div>
         </footer>
       )}
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t-2 border-ink bg-paper sm:hidden" aria-label="Main mobile">
+        {nav.map((n) => (
+          <NavLink key={n.to} to={n.to} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[10px] font-bold ${isActive || (n.to === '/learn' && isLearn) ? n.bg : ''}`}>
+            <n.icon size={18} />
+            {n.label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="h-14 sm:hidden" />
       <Toasts />
       <BadgeModal />
     </div>

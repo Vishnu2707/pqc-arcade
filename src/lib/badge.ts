@@ -40,7 +40,7 @@ export function badgeSvg(b: BadgeDef, opts: { name?: string; date?: string; code
   <rect x="150" y="372" width="300" height="56" rx="14" fill="#1d1b16" transform="translate(5 6)"/>
   <rect x="150" y="372" width="300" height="56" rx="14" fill="#fffaf0" stroke="#1d1b16" stroke-width="4"/>
   <text x="300" y="409" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="${b.name.length > 18 ? 21 : 26}" fill="#1d1b16">${esc(b.name)}</text>
-  <text x="300" y="96" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="16" letter-spacing="3" fill="#fffaf0">PQC ARCADE · ${tier.label}</text>
+  <text x="300" y="40" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="16" letter-spacing="3" fill="#1d1b16">PQC ARCADE · ${tier.label}</text>
   ${nameLine}${meta}
 </svg>`;
 }

@@ -90,11 +90,11 @@ export function SizesScene({ s }: { s: SceneProps }) {
   const hl: string[] = s.highlight ?? [];
   const max = Math.max(...rows.map((r) => r.pk + r.out));
   // log-ish scale so 32 B and 17 KB both fit
-  const sc = (v: number) => (Math.log10(v + 1) / Math.log10(max + 1)) * 520;
+  const sc = (v: number) => Math.max(3, Math.sqrt(v / max) * 520);
   const rowH = Math.min(56, 420 / rows.length);
   return (
     <g>
-      <Label x={60} y={40} anchor="start" size={12} color="var(--ink-soft)">BYTES ON THE WIRE (LOG SCALE)</Label>
+      <Label x={60} y={40} anchor="start" size={12} color="var(--ink-soft)">BYTES ON THE WIRE (SQUARE-ROOT SCALE)</Label>
       <g transform="translate(560, 30)">
         <rect width={14} height={10} fill="var(--sky)" stroke="var(--ink)" />
         <Label x={20} y={10} anchor="start" size={11}>public key</Label>
@@ -261,10 +261,10 @@ export function TlsScene({ s }: { s: SceneProps }) {
         );
       })}
       {st >= 4 && hy && (
-        <Card x={290} y={40} w={320} title="key schedule input" lines={[{ text: 'ML-KEM ss (32) ‖ X25519 ss (32)', tone: 'good' }, { text: 'break both to read traffic' }]} />
+        <Card x={290} y={436} w={320} title="key schedule input" lines={[{ text: 'ML-KEM ss (32) ‖ X25519 ss (32)', tone: 'good' }, { text: 'break both to read traffic' }]} />
       )}
       {st >= 5 && !s.certWarn && (
-        <Card x={290} y={40} w={320} title="deployed" lines={[{ text: 'Chrome, Firefox, Safari, Edge', tone: 'good' }, { text: 'Cloudflare, OpenSSL 3.5+, Go 1.24+' }]} />
+        <Card x={290} y={436} w={320} title="deployed" lines={[{ text: 'Chrome, Firefox, Safari, Edge', tone: 'good' }, { text: 'Cloudflare, OpenSSL 3.5+, Go 1.24+' }]} />
       )}
     </g>
   );
@@ -283,23 +283,22 @@ const EVENTS = [
   { y: 2035, t: 'NIST disallow RSA/ECC · NCSC + CNSA complete', c: 'var(--rose)' },
 ];
 export function TimelineScene() {
-  const x = (yr: number) => 80 + ((yr - 2015) / 21) * 740;
   return (
     <g>
-      <line x1={60} y1={260} x2={840} y2={260} stroke="var(--ink)" strokeWidth={3} />
+      <line x1={190} y1={40} x2={190} y2={490} stroke="var(--ink)" strokeWidth={3} />
       {EVENTS.map((e, i) => {
-        const up = i % 2 === 0;
-        const ex = x(e.y);
+        const y = 52 + i * 52;
+        const past = e.y <= 2026;
         return (
-          <motion.g key={e.t} initial={{ opacity: 0, y: up ? -10 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.12, ease }}>
-            <line x1={ex} y1={260} x2={ex} y2={up ? 200 - (i % 4) * 22 : 320 + (i % 4) * 22} stroke="var(--ink)" strokeWidth={1.5} />
-            <circle cx={ex} cy={260} r={8} fill={e.c} stroke="var(--ink)" strokeWidth={2} />
-            <Label x={ex} y={up ? 186 - (i % 4) * 22 : 340 + (i % 4) * 22} size={12} weight={800}>{e.y}</Label>
-            <Label x={ex} y={up ? 170 - (i % 4) * 22 : 356 + (i % 4) * 22} size={10.5} color="var(--ink-soft)">{e.t}</Label>
+          <motion.g key={e.t} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1, ease }}>
+            <Label x={160} y={y + 5} anchor="end" size={16} weight={800}>{e.y}</Label>
+            <circle cx={190} cy={y} r={9} fill={e.c} stroke="var(--ink)" strokeWidth={2} />
+            <rect x={215} y={y - 17} width={600} height={34} rx={8} fill={e.c} stroke="var(--ink)" strokeWidth={past ? 1.5 : 2} strokeDasharray={past ? undefined : '6 4'} />
+            <Label x={230} y={y + 5} anchor="start" size={13.5} weight={600}>{e.t}</Label>
           </motion.g>
         );
       })}
-      <Pill x={x(2026)} y={260} tone="warn" size={11}>today</Pill>
+      <Pill x={100} y={52 + 3.5 * 52} tone="warn" size={11}>today</Pill>
     </g>
   );
 }
