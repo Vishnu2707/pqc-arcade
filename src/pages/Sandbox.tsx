@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Check, FlaskConical, KeyRound, Loader2, PenLine, Shuffle, TreePine, X, Hash, Layers } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { SectionTitle } from '../components/ui';
@@ -304,8 +305,11 @@ const TABS = [
 
 export default function Sandbox() {
   const { t } = useI18n();
-  const [tab, setTab] = useState('kem');
-  const cur = TABS.find((x) => x.id === tab)!;
+  const { tool } = useParams();
+  const navTo = useNavigate();
+  const cur = TABS.find((x) => x.id === tool) ?? TABS[0];
+  const tab = cur.id;
+  const setTab = (id: string) => navTo(`/sandbox/${id}`, { replace: true });
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <SectionTitle kicker="noble-post-quantum · FIPS 203 / 204 / 205" title={t('sb.title')} sub={t('sb.sub')} />

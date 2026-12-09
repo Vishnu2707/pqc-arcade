@@ -31,6 +31,7 @@ export default function App() {
             <Route path="challenges" element={<ChallengeList />} />
             <Route path="challenges/:id" element={<ChallengeDetail />} />
             <Route path="sandbox" element={<Sandbox />} />
+            <Route path="sandbox/:tool" element={<Sandbox />} />
             <Route path="blogs" element={<BlogList />} />
             <Route path="blogs/:id" element={<BlogPost />} />
             <Route path="me" element={<Profile />} />

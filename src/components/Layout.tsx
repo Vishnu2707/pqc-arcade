@@ -1,14 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import { BookOpen, FlaskConical, Moon, Newspaper, Puzzle, Search, Sun, Trophy } from 'lucide-react';
 import { useI18n } from '../i18n';
 import LangPicker from './LangPicker';
 import { useProgress } from '../store/progress';
-import { ALL_LESSONS, lessonPath } from '../content/curriculum';
-import { POSTS } from '../content/blogs';
-import { CHALLENGES } from '../content/challenges';
 import { levelFor } from '../content/badges';
 import BadgeModal from './BadgeModal';
 
@@ -21,74 +18,47 @@ function useTheme() {
   return [dark, setDark] as const;
 }
 
-function SearchBox() {
-  const { t } = useI18n();
-  const [q, setQ] = useState('');
+const CommandPalette = lazy(() => import('./CommandPalette'));
+
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
+
+function useSearchPalette() {
   const [open, setOpen] = useState(false);
-  const nav = useNavigate();
-  const ref = useRef<HTMLInputElement>(null);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        ref.current?.focus();
+        setLoaded(true);
+        setOpen((o) => !o);
+        return;
+      }
+      const el = e.target as HTMLElement;
+      const typing = el?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName ?? '');
+      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setLoaded(true);
+        setOpen(true);
       }
     };
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
   }, []);
-  const results = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    if (s.length < 2) return [];
-    const out: { label: string; sub: string; to: string }[] = [];
-    for (const r of ALL_LESSONS) {
-      const l = r.lesson;
-      const stepHit = l.steps.findIndex((st) => st.title.toLowerCase().includes(s) || st.body.some((b) => b.toLowerCase().includes(s)));
-      if (l.title.toLowerCase().includes(s) || l.subtitle.toLowerCase().includes(s)) out.push({ label: l.title, sub: r.module.title, to: lessonPath(l.id) });
-      else if (stepHit >= 0) out.push({ label: `${l.title}: ${l.steps[stepHit].title}`, sub: r.module.title, to: lessonPath(l.id, stepHit) });
-    }
-    for (const c of CHALLENGES) if (c.title.toLowerCase().includes(s) || c.blurb.toLowerCase().includes(s)) out.push({ label: c.title, sub: 'Challenge', to: `/challenges/${c.id}` });
-    for (const p of POSTS) if (p.title.toLowerCase().includes(s) || p.tags.join(' ').toLowerCase().includes(s)) out.push({ label: p.title, sub: 'Blog', to: `/blogs/${p.id}` });
-    return out.slice(0, 8);
-  }, [q]);
+  const show = () => {
+    setLoaded(true);
+    setOpen(true);
+  };
+  return { open, loaded, show, close: () => setOpen(false) };
+}
+
+function SearchButton({ onOpen }: { onOpen: () => void }) {
+  const { t } = useI18n();
   return (
-    <div className="relative hidden xl:block">
-      <div className="arcade-sm flex w-52 items-center gap-2 px-3 py-1.5 2xl:w-72">
-        <Search size={15} className="text-ink-soft" />
-        <input
-          ref={ref}
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setOpen(true);
-          }}
-          onFocus={() => setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 150)}
-          placeholder={t('nav.search')}
-          className="w-full bg-transparent text-xs outline-none placeholder:text-ink-soft"
-          aria-label={t('nav.search')}
-        />
-        <span className="kbd text-ink-soft">⌘K</span>
-      </div>
-      {open && results.length > 0 && (
-        <div className="arcade absolute top-11 right-0 z-50 w-96 overflow-hidden p-1">
-          {results.map((r) => (
-            <button
-              key={r.to + r.label}
-              className="block w-full rounded-lg px-3 py-2 text-left hover:bg-paper-2"
-              onMouseDown={() => {
-                nav(r.to);
-                setQ('');
-                setOpen(false);
-              }}
-            >
-              <div className="text-sm font-bold">{r.label}</div>
-              <div className="text-[11px] text-ink-soft">{r.sub}</div>
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <button type="button" onClick={onOpen} onPointerEnter={() => import('./CommandPalette')} className="arcade-sm flex items-center gap-2 px-2 py-1.5 text-xs text-ink-soft lg:w-48 xl:w-60" aria-label={t('search.open')} aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}>
+      <Search size={15} className="text-ink" aria-hidden />
+      <span className="hidden flex-1 text-left lg:inline">{t('search.open')}</span>
+      <span className="kbd hidden lg:inline">{isMac ? '⌘K' : 'Ctrl K'}</span>
+    </button>
   );
 }
 
@@ -123,6 +93,7 @@ function Toasts() {
 export default function Layout() {
   const { t } = useI18n();
   const [dark, setDark] = useTheme();
+  const palette = useSearchPalette();
   const loc = useLocation();
   const isLearn = loc.pathname.startsWith('/learn/');
   const learnActive = loc.pathname === '/' || loc.pathname.startsWith('/learn');
@@ -165,7 +136,7 @@ export default function Layout() {
             ))}
           </nav>
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:ml-0 sm:gap-2">
-            <SearchBox />
+            <SearchButton onOpen={palette.show} />
             <LangPicker />
             <button className="arcade-sm p-1.5" onClick={() => setDark(!dark)} aria-label={t('theme.toggle')} title={t('theme.toggle')}>
               {dark ? <Sun size={16} /> : <Moon size={16} />}
@@ -211,6 +182,11 @@ export default function Layout() {
       <div className="h-14 sm:hidden" />
       <Toasts />
       <BadgeModal />
+      {palette.loaded && (
+        <Suspense fallback={null}>
+          <CommandPalette open={palette.open} onClose={palette.close} />
+        </Suspense>
+      )}
     </div>
   );
 }

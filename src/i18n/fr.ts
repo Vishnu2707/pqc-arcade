@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 const fr: Partial<Dict> = {
   'nav.learn': 'Apprendre', 'nav.challenges': 'Défis', 'nav.sandbox': 'Bac à sable', 'nav.blogs': 'Blog',
-  'nav.profile': 'Ma progression', 'nav.search': 'Rechercher leçons et concepts...', 'dev.builtBy': 'créé par',
+  'nav.profile': 'Ma progression', 'nav.search': 'Rechercher leçons, étapes et notions...', 'dev.builtBy': 'créé par',
   'theme.toggle': 'Basculer le mode sombre', 'lang.label': 'Langue',
   'home.title': 'Apprenez la cryptographie post-quantique en jouant.',
   'home.start': 'Commencer', 'home.continue': 'Reprendre où vous en étiez',
@@ -36,5 +36,22 @@ const fr: Partial<Dict> = {
   'auth.claimTitle': 'Connectez-vous pour obtenir des badges', 'auth.claimWhy': 'Apprendre ne demande aucun compte. Les badges sont émis à une connexion GitHub ou Google pour que le nom soit réel.', 'auth.signedInBadges': 'Les badges obtenus sont émis à ce compte.', 'auth.pending': '{n} badge(s) en attente : connectez-vous pour les obtenir.',
   'dev.title': 'À propos du développeur',
   'learn.intro': 'Des leçons animées et courtes sur la cryptographie post-quantique, des codes secrets à ML-KEM. Sans compte.',
+  'search.open': 'Rechercher',
+  'search.close': 'Fermer la recherche',
+  'search.recent': 'Récents',
+  'search.continueAt': 'Reprendre à l’étape {n}',
+  'search.done': '{d}/{n} faites',
+  'search.steps': '{n} étapes',
+  'search.noResults': 'Aucun résultat pour « {q} ».',
+  'search.group.lesson': 'Leçons',
+  'search.group.step': 'Étapes de leçon',
+  'search.group.concept': 'Notions',
+  'search.group.lab': 'Labos de défis',
+  'search.group.tool': 'Outils du bac à sable',
+  'search.group.post': 'Articles',
+  'search.hint.move': 'naviguer',
+  'search.hint.open': 'ouvrir',
+  'search.hint.newTab': 'nouvel onglet',
+  'search.totals': '{l} leçons · {s} étapes · {c} notions',
 };
 export default fr;

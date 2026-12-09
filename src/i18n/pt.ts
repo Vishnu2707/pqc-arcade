@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 const pt: Partial<Dict> = {
   'nav.learn': 'Aprender', 'nav.challenges': 'Desafios', 'nav.sandbox': 'Sandbox', 'nav.blogs': 'Blog',
-  'nav.profile': 'Meu progresso', 'nav.search': 'Buscar lições e conceitos...', 'dev.builtBy': 'criado por',
+  'nav.profile': 'Meu progresso', 'nav.search': 'Pesquisar lições, passos e conceitos...', 'dev.builtBy': 'criado por',
   'theme.toggle': 'Alternar modo escuro', 'lang.label': 'Idioma',
   'home.title': 'Aprenda criptografia pós-quântica jogando.',
   'home.start': 'Começar', 'home.continue': 'Continuar de onde parou',
@@ -36,5 +36,22 @@ const pt: Partial<Dict> = {
   'auth.claimTitle': 'Entre para ganhar selos', 'auth.claimWhy': 'Aprender não exige conta. Os selos são emitidos para um login do GitHub ou Google para que o nome seja real.', 'auth.signedInBadges': 'Os selos que você ganhar são emitidos para esta conta.', 'auth.pending': '{n} selo(s) aguardando: entre para resgatar.',
   'dev.title': 'Sobre o desenvolvedor',
   'learn.intro': 'Lições animadas e curtas sobre criptografia pós-quântica, de códigos secretos ao ML-KEM. Sem conta.',
+  'search.open': 'Pesquisar',
+  'search.close': 'Fechar pesquisa',
+  'search.recent': 'Recentes',
+  'search.continueAt': 'Continuar no passo {n}',
+  'search.done': '{d}/{n} feitas',
+  'search.steps': '{n} passos',
+  'search.noResults': 'Nada corresponde a "{q}".',
+  'search.group.lesson': 'Lições',
+  'search.group.step': 'Passos de lição',
+  'search.group.concept': 'Conceitos',
+  'search.group.lab': 'Laboratórios de desafios',
+  'search.group.tool': 'Ferramentas do laboratório',
+  'search.group.post': 'Posts do blog',
+  'search.hint.move': 'mover',
+  'search.hint.open': 'abrir',
+  'search.hint.newTab': 'nova aba',
+  'search.totals': '{l} lições · {s} passos · {c} conceitos',
 };
 export default pt;

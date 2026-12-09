@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 const de: Partial<Dict> = {
   'nav.learn': 'Lernen', 'nav.challenges': 'Challenges', 'nav.sandbox': 'Sandbox', 'nav.blogs': 'Blog',
-  'nav.profile': 'Mein Fortschritt', 'nav.search': 'Lektionen und Begriffe suchen...', 'dev.builtBy': 'gebaut von',
+  'nav.profile': 'Mein Fortschritt', 'nav.search': 'Lektionen, Schritte und Begriffe suchen...', 'dev.builtBy': 'gebaut von',
   'theme.toggle': 'Dunkelmodus umschalten', 'lang.label': 'Sprache',
   'home.title': 'Post-Quanten-Kryptografie spielerisch lernen.',
   'home.start': 'Loslegen', 'home.continue': 'Weitermachen',
@@ -36,5 +36,22 @@ const de: Partial<Dict> = {
   'auth.claimTitle': 'Anmelden, um Abzeichen zu erhalten', 'auth.claimWhy': 'Zum Lernen brauchst du kein Konto. Abzeichen werden an eine GitHub- oder Google-Anmeldung ausgestellt, damit der Name echt ist.', 'auth.signedInBadges': 'Abzeichen werden an dieses Konto ausgestellt.', 'auth.pending': '{n} Abzeichen warten: melde dich an, um sie abzuholen.',
   'dev.title': 'Über den Entwickler',
   'learn.intro': 'Kurze animierte Lektionen zur Post-Quanten-Kryptografie, von Geheimcodes bis ML-KEM. Ohne Konto.',
+  'search.open': 'Suchen',
+  'search.close': 'Suche schließen',
+  'search.recent': 'Zuletzt',
+  'search.continueAt': 'Weiter bei Schritt {n}',
+  'search.done': '{d}/{n} erledigt',
+  'search.steps': '{n} Schritte',
+  'search.noResults': 'Nichts passt zu „{q}“.',
+  'search.group.lesson': 'Lektionen',
+  'search.group.step': 'Lektionsschritte',
+  'search.group.concept': 'Begriffe',
+  'search.group.lab': 'Challenge-Labs',
+  'search.group.tool': 'Sandbox-Werkzeuge',
+  'search.group.post': 'Blogbeiträge',
+  'search.hint.move': 'bewegen',
+  'search.hint.open': 'öffnen',
+  'search.hint.newTab': 'neuer Tab',
+  'search.totals': '{l} Lektionen · {s} Schritte · {c} Begriffe',
 };
 export default de;

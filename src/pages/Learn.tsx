@@ -26,6 +26,7 @@ import SceneHost from '../scenes/SceneHost';
 import { Rich, TONE_BG } from '../components/ui';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store/progress';
+import { pushRecent } from '../lib/recent';
 
 const TAG_STYLE: Record<StepTag, string> = {
   setup: 'bg-card',
@@ -200,7 +201,10 @@ export default function Learn() {
   const step = lesson?.steps[stepIdx];
 
   useEffect(() => {
-    if (lesson) visitStep(lesson.id, stepIdx);
+    if (lesson) {
+      visitStep(lesson.id, stepIdx);
+      pushRecent({ kind: 'lesson', id: lesson.id, title: lesson.title, to: lessonPath(lesson.id), step: stepIdx });
+    }
     setQuizMode(false);
   }, [lesson, stepIdx, visitStep]);
 

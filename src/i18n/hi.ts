@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 const hi: Partial<Dict> = {
   'nav.learn': 'सीखें', 'nav.challenges': 'चुनौतियाँ', 'nav.sandbox': 'सैंडबॉक्स', 'nav.blogs': 'ब्लॉग',
-  'nav.profile': 'मेरी प्रगति', 'nav.search': 'पाठ और विषय खोजें...', 'dev.builtBy': 'निर्माता',
+  'nav.profile': 'मेरी प्रगति', 'nav.search': 'पाठ, चरण और अवधारणाएँ खोजें...', 'dev.builtBy': 'निर्माता',
   'theme.toggle': 'डार्क मोड बदलें', 'lang.label': 'भाषा',
   'home.title': 'खेल-खेल में पोस्ट-क्वांटम क्रिप्टोग्राफी सीखें।',
   'home.start': 'सीखना शुरू करें', 'home.continue': 'जहाँ छोड़ा था वहीं से',
@@ -36,5 +36,22 @@ const hi: Partial<Dict> = {
   'auth.claimTitle': 'बैज पाने के लिए साइन इन करें', 'auth.claimWhy': 'सीखने के लिए खाते की ज़रूरत नहीं। बैज GitHub या Google साइन-इन पर जारी होते हैं ताकि नाम असली हो।', 'auth.signedInBadges': 'आपके बैज इस खाते पर जारी होते हैं।', 'auth.pending': '{n} बैज इंतज़ार में: पाने के लिए साइन इन करें।',
   'dev.title': 'डेवलपर के बारे में',
   'learn.intro': 'पोस्ट-क्वांटम क्रिप्टोग्राफी पर छोटे एनिमेटेड पाठ, गुप्त कोड से ML-KEM तक। कोई खाता ज़रूरी नहीं।',
+  'search.open': 'खोजें',
+  'search.close': 'खोज बंद करें',
+  'search.recent': 'हाल के',
+  'search.continueAt': 'चरण {n} से जारी रखें',
+  'search.done': '{d}/{n} पूरे',
+  'search.steps': '{n} चरण',
+  'search.noResults': '"{q}" से कुछ नहीं मिला।',
+  'search.group.lesson': 'पाठ',
+  'search.group.step': 'पाठ के चरण',
+  'search.group.concept': 'अवधारणाएँ',
+  'search.group.lab': 'चैलेंज लैब',
+  'search.group.tool': 'सैंडबॉक्स टूल',
+  'search.group.post': 'ब्लॉग पोस्ट',
+  'search.hint.move': 'चुनें',
+  'search.hint.open': 'खोलें',
+  'search.hint.newTab': 'नया टैब',
+  'search.totals': '{l} पाठ · {s} चरण · {c} अवधारणाएँ',
 };
 export default hi;

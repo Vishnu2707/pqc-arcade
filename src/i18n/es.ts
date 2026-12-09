@@ -1,7 +1,7 @@
 import type { Dict } from './en';
 const es: Partial<Dict> = {
   'nav.learn': 'Aprender', 'nav.challenges': 'Retos', 'nav.sandbox': 'Laboratorio', 'nav.blogs': 'Blog',
-  'nav.profile': 'Mi progreso', 'nav.search': 'Buscar lecciones y conceptos...', 'dev.builtBy': 'creado por',
+  'nav.profile': 'Mi progreso', 'nav.search': 'Buscar lecciones, pasos y conceptos...', 'dev.builtBy': 'creado por',
   'theme.toggle': 'Cambiar modo oscuro', 'lang.label': 'Idioma',
   'home.title': 'Aprende criptografía post-cuántica jugando.',
   'home.start': 'Empezar', 'home.continue': 'Continuar donde lo dejaste',
@@ -36,5 +36,22 @@ const es: Partial<Dict> = {
   'auth.claimTitle': 'Inicia sesión para ganar insignias', 'auth.claimWhy': 'Aprender no necesita cuenta. Las insignias se emiten a un inicio de sesión de GitHub o Google para que el nombre sea real.', 'auth.signedInBadges': 'Las insignias que ganes se emiten a esta cuenta.', 'auth.pending': '{n} insignia(s) en espera: inicia sesión para reclamarlas.',
   'dev.title': 'Sobre el desarrollador',
   'learn.intro': 'Lecciones animadas y breves sobre criptografía post-cuántica, de los códigos secretos a ML-KEM. Sin cuenta.',
+  'search.open': 'Buscar',
+  'search.close': 'Cerrar búsqueda',
+  'search.recent': 'Recientes',
+  'search.continueAt': 'Continuar en el paso {n}',
+  'search.done': '{d}/{n} hechas',
+  'search.steps': '{n} pasos',
+  'search.noResults': 'Nada coincide con "{q}".',
+  'search.group.lesson': 'Lecciones',
+  'search.group.step': 'Pasos de lección',
+  'search.group.concept': 'Conceptos',
+  'search.group.lab': 'Laboratorios de retos',
+  'search.group.tool': 'Herramientas del laboratorio',
+  'search.group.post': 'Entradas del blog',
+  'search.hint.move': 'mover',
+  'search.hint.open': 'abrir',
+  'search.hint.newTab': 'nueva pestaña',
+  'search.totals': '{l} lecciones · {s} pasos · {c} conceptos',
 };
 export default es;
