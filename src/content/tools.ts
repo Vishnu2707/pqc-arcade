@@ -50,6 +50,34 @@ export const TOOLS: Tool[] = [
     see: 'The two key shares as TLS 1.3 sends them for X25519MLKEM768, ML-KEM first. Both 32-byte secrets are joined and go into HKDF-Extract, which is where the TLS key schedule starts.',
     tryThis: 'Mark X25519 as broken, as a quantum attacker could. The session key stays out of reach until ML-KEM is broken too.',
     tint: 'sky',
+  },
+  {
+    id: 'lattice',
+    title: 'Lattice Playground',
+    blurb: 'Drag a 2D basis, reduce it step by step and play closest-vector.',
+    tags: ['lattice', 'CVP', 'reduction'],
+    see: 'A 2D lattice and the basis that describes it. The yellow cell has the same area for every basis of the lattice. Lagrange-Gauss reduction is the 2D case of what LLL does in many dimensions.',
+    tryThis: 'Switch on Babai rounding with the skewed starting basis and note how often it misses. Reduce the basis and play again.',
+    tint: 'lilac',
+  },
+  {
+    id: 'lwe',
+    title: 'LWE Toy',
+    blurb: 'Encrypt single bits with tiny LWE parameters and watch noise break decryption.',
+    tags: ['LWE', 'noise', 'Regev'],
+    see: 'A toy Regev-style scheme with q = 97. The public key is A and b = A·s + e. Encrypting adds up some rows; decrypting removes u·s and leaves the bit plus the summed noise.',
+    tryThis: 'Raise the noise bound until the failure curve leaves zero. That is the trade-off ML-KEM tunes with its own noise and modulus.',
+    tint: 'peach',
+  },
+  {
+    id: 'hashsig',
+    title: 'Hash-Based Signatures',
+    blurb: 'Lamport one-time signatures, why reuse is fatal, and a Merkle tree with authentication paths.',
+    tags: ['Lamport', 'Merkle', 'LMS', 'XMSS', 'SLH-DSA'],
+    see: 'A Lamport key signs by revealing one secret per digest bit. This toy signs 16 bits so the forgery search finishes in seconds; the real scheme signs 256. The tree shows how many one-time keys hide behind one root.',
+    tryThis: 'Sign two different messages with the same key, then ask the worker to forge a third. Then pick a leaf and follow its authentication path to the root.',
+    tint: 'lemon',
+    worker: true,
   }
 ];
 
