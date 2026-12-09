@@ -4,10 +4,14 @@
   "version": "3.0.0",
   "type": "module",
   "scripts": {
+    "predev": "FEEDS_OFFLINE=1 node scripts/fetch-feeds.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/fetch-feeds.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "feeds": "node scripts/fetch-feeds.mjs",
+    "check:links": "node --experimental-strip-types --no-warnings scripts/check-links.mjs"
   },
   "dependencies": {
     "@noble/curves": "^2.5.0",
@@ -27,6 +31,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "fast-xml-parser": "^5.12.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vite": "^8.4.2"
