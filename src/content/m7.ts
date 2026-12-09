@@ -71,6 +71,15 @@ const m7: Module = {
           ],
           s: { stage: 4 },
           stats: [{ label: 'Average tries', value: '~4–5' }],
+          deeper: [
+            {
+              title: 'How many tries on average',
+              body: [
+                'FIPS 204 lists the expected number of signing attempts: about 4.25 for ML-DSA-44, 5.1 for ML-DSA-65 and 3.85 for ML-DSA-87.',
+                'Each attempt is cheap, so even five tries keeps signing fast. Verification never repeats.',
+              ],
+            },
+          ],
         },
         {
           label: 'Sizes',
@@ -125,6 +134,9 @@ const m7: Module = {
         },
       ],
       next: 'SLH-DSA: hash-based signatures',
+      sources: [
+        { label: 'FIPS 204: ML-DSA', url: 'https://csrc.nist.gov/pubs/fips/204/final' },
+      ],
     },
     {
       id: 'slh-dsa',
@@ -169,6 +181,15 @@ const m7: Module = {
             'The verifier hashes the leaf, combines it with each sibling in turn, and checks that the final value equals the public root. That is just log₂(N) hashes.',
           ],
           s: { mode: 'path', leaf: 5 },
+          deeper: [
+            {
+              title: 'Size of an authentication path',
+              body: [
+                'A Merkle tree of height h needs h sibling hashes to rebuild the root. With 32-byte hashes and h = 20, that is 640 bytes for a tree covering over a million leaves.',
+                'Paths grow with the logarithm of the number of keys, which is why Merkle trees scale so well.',
+              ],
+            },
+          ],
         },
         {
           label: 'Stateful',
@@ -176,7 +197,7 @@ const m7: Module = {
           title: 'The state problem',
           body: [
             'Plain Merkle schemes like **LMS** and **XMSS** (NIST SP 800-208) are **stateful**: the signer must remember which leaves are used. Restoring a backup or cloning a VM and reusing a leaf can break security.',
-            'They are fine for firmware signing in tightly controlled HSMs, which is where CNSA 2.0 recommends them.',
+            'They are fine for firmware signing in tightly controlled HSMs, which is what NIST SP 800-208 requires.',
           ],
           s: { mode: 'reuse', leaf: 2 },
           stats: [{ label: 'Leaf reuse', value: 'dangerous', tone: 'bad' }],
@@ -235,6 +256,10 @@ const m7: Module = {
         },
       ],
       next: 'The rest of the family',
+      sources: [
+        { label: 'FIPS 205: SLH-DSA', url: 'https://csrc.nist.gov/pubs/fips/205/final' },
+        { label: 'NIST SP 800-208', url: 'https://csrc.nist.gov/pubs/sp/800/208/final' },
+      ],
     },
     {
       id: 'sig-family',
@@ -275,7 +300,7 @@ const m7: Module = {
           tag: 'concept',
           title: 'More signatures on the way',
           body: [
-            'Since the main signatures are lattice- and hash-based, NIST runs an "additional signatures" process to find more diverse schemes. Candidates in later rounds include code-based, multivariate and isogeny designs such as MAYO, SQIsign, CROSS and HAWK.',
+            'Since the main signatures are lattice- and hash-based, NIST runs an "additional signatures" process to find more diverse schemes. In May 2026 NIST announced the third-round candidates, including multivariate, lattice, isogeny and MPC-in-the-head designs such as UOV, MAYO, HAWK, SQIsign and FAEST.',
             'These are research candidates, not standards. Do not deploy them in production yet.',
           ],
           s: { set: 'sig', highlight: [] },
@@ -286,7 +311,7 @@ const m7: Module = {
           title: 'Composite signatures',
           body: [
             'During migration, some systems sign with **both** a classical and a post-quantum algorithm, for example ML-DSA-65 with Ed25519. A forger then has to break both.',
-            'The IETF LAMPS working group defines **composite** ML-DSA keys and signatures for X.509 certificates.',
+            'The IETF has standardised **composite** ML-DSA keys and signatures for X.509 certificates as RFC 10073.',
           ],
           s: { set: 'sig', highlight: ['ML-DSA-65', 'Ed25519'] },
         },
@@ -341,6 +366,10 @@ const m7: Module = {
         },
       ],
       next: 'Hybrid TLS',
+      sources: [
+        { label: 'NIST: additional digital signature schemes', url: 'https://csrc.nist.gov/projects/pqc-dig-sig' },
+        { label: 'RFC 10073: composite ML-DSA for X.509', url: 'https://datatracker.ietf.org/doc/rfc10073/' },
+      ],
     },
   ],
 };

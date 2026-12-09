@@ -139,6 +139,9 @@ const m2: Module = {
         },
       ],
       next: 'Keys and brute force',
+      sources: [
+        { label: 'FIPS 197: AES', url: 'https://csrc.nist.gov/pubs/fips/197/final' },
+      ],
     },
     {
       id: 'key-size',
@@ -184,6 +187,15 @@ const m2: Module = {
           ],
           s: { rows: [{ label: 'DES 56-bit', bits: 56, tone: 'bad' }, { label: 'AES-128', bits: 128, tone: 'good' }, { label: 'AES-256', bits: 256, tone: 'good' }] },
           stats: [{ label: 'AES-128', value: '~10¹⁹ years', tone: 'good' }],
+          deeper: [
+            {
+              title: 'How long is 2¹²⁸?',
+              body: [
+                '$2^{128} \\approx 3.4 \\times 10^{38}$. A machine testing $10^{18}$ keys per second, far beyond any real hardware, would need about $3.4 \\times 10^{20}$ seconds.',
+                'That is roughly $10^{13}$ years, about 800 times the age of the universe. On average you find the key halfway through, which saves only one bit.',
+              ],
+            },
+          ],
         },
         {
           label: 'Grover',
@@ -198,13 +210,22 @@ const m2: Module = {
             { label: 'Grover speed-up', value: 'square root' },
             { label: 'Fix', value: 'double the key', tone: 'good' },
           ],
+          deeper: [
+            {
+              title: 'Why Grover does not parallelise well',
+              body: [
+                'Grover needs about $\\tfrac{\\pi}{4}\\sqrt{N}$ sequential steps. For AES-128 that is around $2^{64}$ steps, one after another.',
+                'Split the search over k machines and each still needs $\\sqrt{N/k}$ steps: k machines give only a $\\sqrt{k}$ speed-up. Classical brute force gets a full k times speed-up from k machines.',
+              ],
+            },
+          ],
         },
         {
           label: 'Recap',
           tag: 'recap',
           title: 'Symmetric crypto survives',
           body: [
-            'Grover only gives a square-root speed-up, so using **AES-256** and SHA-256 or larger keeps a wide margin. Long-term guidance like the NSA’s CNSA 2.0 simply asks for AES-256.',
+            'Grover only gives a square-root speed-up, so using **AES-256** and SHA-256 or larger keeps a wide margin.',
             'The real quantum danger is not to AES. It is to the public-key maths used to share AES keys, which **Shor’s algorithm** breaks completely.',
           ],
           s: { rows: [{ label: 'AES-256 vs Grover', bits: 128, tone: 'good' }, { label: 'RSA-2048 vs Shor', bits: 0, tone: 'bad', text: 'hours to days on a CRQC' }] },
@@ -295,6 +316,15 @@ const m2: Module = {
               { text: 'SHA-256, SHA-3: fine', tone: 'good' },
             ],
           },
+          deeper: [
+            {
+              title: 'The birthday bound',
+              body: [
+                'With $n$-bit outputs, a collision is expected after about $2^{n/2}$ random tries, not $2^n$. In a room of 23 people, two share a birthday with probability over 50%.',
+                'So SHA-256 gives about 128-bit collision resistance. SHA-1, with 160 bits, promised 80, and SHAttered beat that with a smarter attack.',
+              ],
+            },
+          ],
         },
         {
           label: 'Quantum',
@@ -339,6 +369,10 @@ const m2: Module = {
         },
       ],
       next: 'Sharing a secret in public',
+      sources: [
+        { label: 'SHAttered: the first SHA-1 collision', url: 'https://shattered.io/' },
+        { label: 'FIPS 180-4: secure hash standard', url: 'https://csrc.nist.gov/pubs/fips/180-4/upd1/final' },
+      ],
     },
   ],
 };

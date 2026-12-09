@@ -142,6 +142,10 @@ const m5: Module = {
         },
       ],
       next: 'Learning with errors',
+      sources: [
+        { label: 'FIPS 203: ML-KEM', url: 'https://csrc.nist.gov/pubs/fips/203/final' },
+        { label: 'FIPS 204: ML-DSA', url: 'https://csrc.nist.gov/pubs/fips/204/final' },
+      ],
     },
     {
       id: 'lwe',
@@ -202,6 +206,15 @@ const m5: Module = {
           ],
           s: { noise: true, rows: 4, solved: true },
           stats: [{ label: 'Eve recovers s', value: 'no', tone: 'good' }],
+          deeper: [
+            {
+              title: 'Why elimination blows up the noise',
+              body: [
+                'Gaussian elimination subtracts multiples of one equation from another. Each step adds the errors together, scaled by coefficients that can be as large as q.',
+                'After a few rounds the accumulated error is spread over the whole range mod q, so the final answer is effectively random. Small noise in, uniform noise out.',
+              ],
+            },
+          ],
         },
         {
           label: 'Encrypt a bit',
@@ -303,6 +316,15 @@ const m5: Module = {
             { label: 'k', value: '3 (ML-KEM-768)' },
             { label: 'Matrix sent as', value: '32-byte seed', tone: 'good' },
           ],
+          deeper: [
+            {
+              title: 'Counting the dimension',
+              body: [
+                'ML-KEM-768 uses $k = 3$ polynomials of degree below $n = 256$. As a plain lattice problem, that is dimension $k \\cdot n = 768$, which gives the parameter set its name.',
+                'The module structure lets implementations work with 256-coefficient polynomials and the NTT, instead of a dense 768 × 768 matrix.',
+              ],
+            },
+          ],
         },
         {
           label: 'Parameters',
@@ -365,6 +387,9 @@ const m5: Module = {
         },
       ],
       next: 'KEMs vs encryption',
+      sources: [
+        { label: 'FIPS 203: ML-KEM', url: 'https://csrc.nist.gov/pubs/fips/203/final' },
+      ],
     },
   ],
 };

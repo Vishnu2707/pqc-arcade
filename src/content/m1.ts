@@ -99,6 +99,15 @@ const m1: Module = {
             { label: 'Algorithm', value: 'public', tone: 'good' },
             { label: 'Key', value: 'secret', tone: 'good' },
           ],
+          deeper: [
+            {
+              title: 'Kerckhoffs\'s principle',
+              body: [
+                'In 1883 Auguste Kerckhoffs argued that a cipher must stay secure even if the enemy knows everything about it except the key.',
+                'Every algorithm in this course follows that rule. ML-KEM and ML-DSA are public standards, read and attacked by researchers worldwide. Only the keys are secret.',
+              ],
+            },
+          ],
         },
         {
           label: 'Recap',
@@ -225,6 +234,15 @@ const m1: Module = {
               { text: '16 > 12: start now', tone: 'bad' },
             ],
           },
+          deeper: [
+            {
+              title: 'A worked example',
+              body: [
+                'A hospital keeps records that must stay private for $x = 25$ years. Its migration will take $y = 5$ years. Suppose a CRQC arrives in $z = 15$ years.',
+                '$x + y = 30 > 15$: records sent today would still be sensitive for 15 years after they become breakable. The hospital should start now, and protect new traffic first.',
+              ],
+            },
+          ],
         },
         {
           label: 'Not all data',
@@ -274,6 +292,10 @@ const m1: Module = {
         },
       ],
       next: 'From Caesar to modern ciphers',
+      sources: [
+        { label: 'NCSC: timelines for migration to PQC', url: 'https://www.ncsc.gov.uk/guidance/pqc-migration-timelines' },
+        { label: 'Gidney 2025: RSA-2048 with less than a million noisy qubits', url: 'https://arxiv.org/abs/2505.15917' },
+      ],
     },
   ],
 };

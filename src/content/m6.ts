@@ -59,6 +59,15 @@ const m6: Module = {
             'TLS 1.3 fits this neatly: the client’s key share holds the public key, the server’s key share holds the ciphertext.',
           ],
           s: { stage: 6 },
+          deeper: [
+            {
+              title: 'Any DH can be a KEM',
+              body: [
+                'Given a Diffie-Hellman public key $pk = g^x$, Encaps picks a fresh $e$, sends $ct = g^e$ and outputs $K = H(pk^e)$. Decaps computes $K = H(ct^x)$. Both equal $H(g^{xe})$.',
+                'HPKE uses exactly this construction, called DHKEM. ML-KEM fits the same interface, so protocols can swap one for the other.',
+              ],
+            },
+          ],
         },
         {
           label: 'No auth',
@@ -212,6 +221,9 @@ const m6: Module = {
         },
       ],
       next: 'Choosing a parameter set',
+      sources: [
+        { label: 'FIPS 203: ML-KEM', url: 'https://csrc.nist.gov/pubs/fips/203/final' },
+      ],
     },
     {
       id: 'kem-sizes',
@@ -236,6 +248,15 @@ const m6: Module = {
             'About 2 KB extra per handshake is very manageable for most networks.',
           ],
           s: { set: 'kem' },
+          deeper: [
+            {
+              title: 'Adding up a hybrid handshake',
+              body: [
+                'X25519MLKEM768: client share $1184 + 32 = 1216$ bytes, server share $1088 + 32 = 1120$ bytes, total 2336 bytes.',
+                'Classical X25519 alone: $32 + 32 = 64$ bytes. The hybrid adds about 2.3 KB per handshake, less than a small image on most web pages.',
+              ],
+            },
+          ],
         },
         {
           label: 'Categories',
@@ -252,13 +273,13 @@ const m6: Module = {
           tag: 'insight',
           title: 'Default to 768',
           body: [
-            '**ML-KEM-768** is the common default: it is what browsers, Cloudflare, OpenSSL and OpenSSH use in hybrid key exchange. Use **ML-KEM-1024** for national-security or very long-lived data (CNSA 2.0 requires it).',
+            '**ML-KEM-768** is the common default: it is what browsers, Cloudflare, OpenSSL and OpenSSH use in hybrid key exchange. Use **ML-KEM-1024** where a policy asks for Category 5, or for very long-lived data.',
             'ML-KEM-512 is standardised and secure for Category 1, but most deployments pick 768 for extra margin.',
           ],
           s: { set: 'kem', highlight: ['ML-KEM-768'] },
           stats: [
             { label: 'Default', value: 'ML-KEM-768', tone: 'good' },
-            { label: 'CNSA 2.0', value: 'ML-KEM-1024' },
+            { label: 'Category 5', value: 'ML-KEM-1024' },
           ],
         },
         {
@@ -266,7 +287,7 @@ const m6: Module = {
           tag: 'concept',
           title: 'A backup from a different family',
           body: [
-            'If someone finds a breakthrough against module lattices, everything built on them falls together. So in March 2025 NIST selected **HQC**, a code-based KEM, as a backup. A draft standard is expected first, with a final one around 2027.',
+            'If someone finds a breakthrough against module lattices, everything built on them falls together. So in March 2025 NIST selected **HQC**, a code-based KEM, as a backup. NIST said a draft standard would come first. As of December 2026 it has not been published.',
             'HQC keys and ciphertexts are larger (several KB), so ML-KEM stays the primary choice.',
           ],
           s: { set: 'kem', highlight: ['HQC-128'] },
@@ -296,13 +317,17 @@ const m6: Module = {
           why: 'HQC, a code-based scheme. (SIKE was broken in 2022.)',
         },
         {
-          q: 'CNSA 2.0 requires which ML-KEM parameter set?',
+          q: 'Which ML-KEM parameter set is NIST Category 5?',
           options: ['ML-KEM-512', 'ML-KEM-768', 'ML-KEM-1024'],
           answer: 2,
-          why: 'National security systems use Category 5.',
+          why: 'As hard as recovering an AES-256 key.',
         },
       ],
       next: 'ML-DSA signatures',
+      sources: [
+        { label: 'FIPS 203: ML-KEM', url: 'https://csrc.nist.gov/pubs/fips/203/final' },
+        { label: 'NIST: HQC selected', url: 'https://csrc.nist.gov/News/2025/hqc-announced-as-a-4th-round-selection' },
+      ],
     },
   ],
 };

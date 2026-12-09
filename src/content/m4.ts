@@ -75,12 +75,12 @@ const m4: Module = {
           tag: 'concept',
           title: 'Where the hardware is',
           body: [
-            'Physical qubits are noisy. **Error correction** groups many physical qubits into one reliable logical qubit. Breaking RSA-2048 needs thousands of logical qubits running for days.',
+            'Physical qubits are noisy. **Error correction** groups many physical qubits into one reliable logical qubit. Published estimates for breaking RSA-2048 need around a million noisy physical qubits running for days.',
             'Recent machines have shown error correction working below threshold, a key milestone, but no device today comes close to a CRQC.',
           ],
           s: { mode: 'noise' },
           stats: [
-            { label: 'Needed for RSA-2048', value: '~1M noisy qubits' },
+            { label: 'RSA-2048 (2025 estimate)', value: '< 1M noisy qubits' },
             { label: 'Exists today', value: 'far fewer', tone: 'good' },
           ],
         },
@@ -116,6 +116,9 @@ const m4: Module = {
         },
       ],
       next: 'Shor and Grover',
+      sources: [
+        { label: 'Google: Willow and error correction below threshold', url: 'https://blog.google/technology/research/google-willow-quantum-chip/' },
+      ],
     },
     {
       id: 'shor-grover',
@@ -173,6 +176,15 @@ const m4: Module = {
           ],
           scene: 'v2-quantum',
           s: { beat: 2, N: '21' },
+          deeper: [
+            {
+              title: 'Factor 15 by hand',
+              body: [
+                'Pick $a = 7$. Its powers mod 15 are $7, 4, 13, 1, 7, \\dots$, so the period is $r = 4$.',
+                'Since r is even, compute $7^{r/2} = 49 \\equiv 4 \\pmod{15}$. Then $\\gcd(4 - 1, 15) = 3$ and $\\gcd(4 + 1, 15) = 5$. The quantum computer only finds r. The rest is classical.',
+              ],
+            },
+          ],
         },
         {
           label: 'Grover',
@@ -218,6 +230,10 @@ const m4: Module = {
         },
       ],
       next: 'Lattices',
+      sources: [
+        { label: 'Gidney 2025: RSA-2048 with less than a million noisy qubits', url: 'https://arxiv.org/abs/2505.15917' },
+        { label: 'Gidney and Ekerå 2019', url: 'https://arxiv.org/abs/1905.09749' },
+      ],
     },
   ],
 };

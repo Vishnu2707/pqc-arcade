@@ -82,6 +82,15 @@ const m3: Module = {
               { text: 'find a from A: discrete log', tone: 'good' },
             ],
           },
+          deeper: [
+            {
+              title: 'A toy exchange you can check',
+              body: [
+                'Take $p = 23$ and $g = 5$. Alice picks $a = 6$ and sends $A = 5^6 \\bmod 23 = 8$. Bob picks $b = 15$ and sends $B = 5^{15} \\bmod 23 = 19$.',
+                'Alice computes $19^6 \\bmod 23 = 2$. Bob computes $8^{15} \\bmod 23 = 2$. Both get 2. Eve sees 23, 5, 8 and 19 and must solve a discrete logarithm to find a or b.',
+              ],
+            },
+          ],
         },
         {
           label: 'Shor',
@@ -154,6 +163,15 @@ const m3: Module = {
             title: 'Toy example',
             lines: [{ text: 'p = 3, q = 5' }, { text: 'N = 15 (public)' }, { text: 'Real N: 617 digits' }],
           },
+          deeper: [
+            {
+              title: 'Toy RSA, end to end',
+              body: [
+                'Pick primes $p = 61$, $q = 53$. Then $n = 3233$ and $\\varphi(n) = 60 \\cdot 52 = 3120$. Choose $e = 17$, and compute $d = e^{-1} \\bmod 3120 = 2753$.',
+                'Encrypt $m = 65$: $c = 65^{17} \\bmod 3233 = 2790$. Decrypt: $2790^{2753} \\bmod 3233 = 65$. Anyone who can factor 3233 can compute d, which is exactly what Shor makes easy.',
+              ],
+            },
+          ],
         },
         {
           label: 'Pattern',
@@ -222,6 +240,9 @@ const m3: Module = {
         },
       ],
       next: 'Digital signatures',
+      sources: [
+        { label: 'Gidney 2025: RSA-2048 with less than a million noisy qubits', url: 'https://arxiv.org/abs/2505.15917' },
+      ],
     },
     {
       id: 'signatures',

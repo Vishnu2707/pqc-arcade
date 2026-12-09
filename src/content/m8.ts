@@ -150,7 +150,7 @@ const m8: Module = {
       learn: [
         'Building a cryptographic inventory (CBOM)',
         'Prioritising by data lifetime and exposure',
-        'Official timelines from NIST, NCSC and CNSA 2.0',
+        'Official timelines from NIST, the NCSC and the EU',
         'Crypto agility',
       ],
       steps: [
@@ -252,6 +252,11 @@ const m8: Module = {
         },
       ],
       next: 'Implementation pitfalls',
+      sources: [
+        { label: 'NIST IR 8547', url: 'https://csrc.nist.gov/pubs/ir/8547/final' },
+        { label: 'NCSC: timelines for migration to PQC', url: 'https://www.ncsc.gov.uk/guidance/pqc-migration-timelines' },
+        { label: 'EU coordinated implementation roadmap', url: 'https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography' },
+      ],
     },
     {
       id: 'pitfalls',
@@ -312,7 +317,7 @@ const m8: Module = {
           tag: 'insight',
           title: 'Rules for real projects',
           body: [
-            'Use well-reviewed libraries: **OpenSSL 3.5+**, BoringSSL, AWS-LC, liboqs, Go’s crypto/mlkem, Bouncy Castle, or audited ports like noble-post-quantum for JavaScript. Track their security advisories.',
+            'Use well-reviewed libraries: **OpenSSL 3.5+**, BoringSSL, AWS-LC, liboqs, Go’s crypto/mlkem, Bouncy Castle, or well-tested ports like noble-post-quantum for JavaScript. Track their security advisories.',
             'Prefer standard protocols (TLS 1.3 hybrid groups, OpenSSH, IETF drafts) over custom designs. And test with known-answer tests (KATs).',
           ],
           s: { mode: 'constant' },
@@ -356,6 +361,10 @@ const m8: Module = {
           answer: 1,
           why: 'Never roll your own crypto.',
         },
+      ],
+      sources: [
+        { label: 'KyberSlash', url: 'https://kyberslash.cr.yp.to/' },
+        { label: 'FIPS 203: ML-KEM', url: 'https://csrc.nist.gov/pubs/fips/203/final' },
       ],
     },
   ],
