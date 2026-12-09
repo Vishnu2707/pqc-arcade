@@ -186,6 +186,21 @@ const en = {
   'profile.labs': 'Labs complete',
   'profile.lessons': 'Lessons',
   'profile.steps': 'Steps explored',
+  'badge.issued': 'Issued',
+  'badge.tasks': 'Tasks',
+  'badge.tasksAll': 'All {n} passed',
+  'badge.labDone': 'Lab completed',
+  'badge.earnedBy': 'Earned by',
+  'badge.credential': 'Credential ID',
+  'badge.issuedTo': 'Issued to',
+  'badge.viaGithub': 'a GitHub sign-in',
+  'badge.viaGoogle': 'a Google sign-in',
+  'badge.viaLocal': 'a local learner (no sign-in)',
+  'badge.criteria': 'Criteria',
+  'badge.skills': 'Skills',
+  'badge.notRecognised': 'Badge link not recognised',
+  'badge.earnIt': 'Earn this badge on PQC Arcade',
+  'badge.signInToClaim': 'Sign in to claim',
 };
 
 export type Dict = typeof en;

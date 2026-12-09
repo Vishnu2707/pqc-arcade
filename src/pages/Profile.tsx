@@ -14,6 +14,8 @@ import SignInPanel from '../components/SignIn';
 export function Profile() {
   const { t } = useI18n();
   const { state, user, openBadge, reset, setName } = useProgress();
+  // retired puzzle badges stay verifiable but only show here once earned
+  const shown = BADGES.filter((b) => !b.legacy || state.badges[b.id]);
   const [confirm, setConfirm] = useState(false);
   const lv = levelFor(state.xp);
   const stepsSeen = Object.values(state.steps).reduce((n, a) => n + a.length, 0);
@@ -67,19 +69,19 @@ export function Profile() {
       </div>
 
       <h2 className="mt-10 mb-4 flex items-center gap-2 font-display text-2xl font-bold">
-        <Trophy size={20} /> {t('profile.badges')} · {Object.keys(state.badges).length}/{BADGES.length}
+        <Trophy size={20} /> {t('profile.badges')} · {Object.keys(state.badges).length}/{shown.length}
       </h2>
       <div className="mb-5 max-w-md">
         <SignInPanel compact />
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {BADGES.map((b) => {
+        {shown.map((b) => {
           const e = state.badges[b.id];
           return (
             <button key={b.id} onClick={() => openBadge(b.id)} className={`arcade p-3 text-center transition hover:-translate-y-1 ${e ? '' : 'opacity-60'}`}>
               <BadgeImage badge={b} locked={!e} className="mx-auto w-full" />
               <div className="mt-1 text-[12px] font-bold">{b.name}</div>
-              <div className="text-[10px] text-ink-soft">{e ? `${t('badge.earned')} ${e.at}` : state.pending.includes(b.id) ? 'Sign in to claim' : t('badge.locked')}</div>
+              <div className="text-[10px] text-ink-soft">{e ? `${t('badge.earned')} ${e.at}` : state.pending.includes(b.id) ? t('badge.signInToClaim') : t('badge.locked')}</div>
             </button>
           );
         })}
@@ -110,7 +112,7 @@ export function BadgeVerify() {
   if (!rec || !badge)
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="font-display text-2xl font-bold">Badge link not recognised</h1>
+        <h1 className="font-display text-2xl font-bold">{t('badge.notRecognised')}</h1>
         <Link to="/" className="btn mt-6">
           PQC Arcade
         </Link>
@@ -119,25 +121,37 @@ export function BadgeVerify() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12">
       <div className="arcade grid items-center gap-8 p-8 md:grid-cols-[260px_1fr]">
-        <BadgeImage badge={badge} name={rec.n} date={rec.d} code={rec.c} className="w-full" />
+        <BadgeImage badge={badge} name={rec.n} date={rec.d} code={rec.c} tasks={rec.t} className="w-full" />
         <div>
           <div className="chip mb-3 bg-mint">
             <ShieldCheck size={13} /> {t('badge.verify')}
           </div>
           <h1 className="font-display text-3xl font-bold">{badge.name}</h1>
           <p className="mt-1 text-ink-soft">{badge.tagline}</p>
-          <dl className="mt-5 grid grid-cols-[110px_1fr] gap-y-1.5 text-sm">
-            <dt className="text-ink-soft">Earned by</dt>
+          <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+            <dt className="text-ink-soft">{t('badge.earnedBy')}</dt>
             <dd className="font-bold">{rec.n}</dd>
-            <dt className="text-ink-soft">Date</dt>
+            <dt className="text-ink-soft">{t('badge.issued')}</dt>
             <dd>{rec.d}</dd>
-            <dt className="text-ink-soft">Credential ID</dt>
+            {rec.t ? (
+              <>
+                <dt className="text-ink-soft">{t('badge.tasks')}</dt>
+                <dd>{t('badge.tasksAll', { n: rec.t })}</dd>
+              </>
+            ) : null}
+            {rec.f ? (
+              <>
+                <dt className="text-ink-soft">{t('badge.labDone')}</dt>
+                <dd>{rec.f}</dd>
+              </>
+            ) : null}
+            <dt className="text-ink-soft">{t('badge.credential')}</dt>
             <dd className="font-mono">{rec.c}</dd>
-            <dt className="text-ink-soft">Issued to</dt>
-            <dd>{rec.v === 'github' ? 'a GitHub sign-in' : rec.v === 'google' ? 'a Google sign-in' : 'a local learner (no sign-in)'}</dd>
-            <dt className="text-ink-soft">Criteria</dt>
+            <dt className="text-ink-soft">{t('badge.issuedTo')}</dt>
+            <dd>{rec.v === 'github' ? t('badge.viaGithub') : rec.v === 'google' ? t('badge.viaGoogle') : t('badge.viaLocal')}</dd>
+            <dt className="text-ink-soft">{t('badge.criteria')}</dt>
             <dd>{badge.criteria}</dd>
-            <dt className="text-ink-soft">Skills</dt>
+            <dt className="text-ink-soft">{t('badge.skills')}</dt>
             <dd className="flex flex-wrap gap-1">
               {badge.skills.map((s) => (
                 <span key={s} className="chip border-line text-[11px]">
@@ -148,7 +162,7 @@ export function BadgeVerify() {
           </dl>
           <p className="mt-5 text-[11px] text-ink-soft">{t('badge.verifyNote')}</p>
           <a href={siteUrl()} className="btn btn-primary mt-5 text-xs">
-            Earn this badge on PQC Arcade
+            {t('badge.earnIt')}
           </a>
         </div>
       </div>

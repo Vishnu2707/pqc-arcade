@@ -7,8 +7,8 @@ import { useProgress } from '../store/progress';
 import { useI18n } from '../i18n';
 import { badgeSvg, downloadPng, linkedInAddUrl, linkedInShareUrl, svgDataUrl, verifyUrl, type BadgeRecord } from '../lib/badge';
 
-export function BadgeImage({ badge, locked, name, date, code, className = '' }: { badge: BadgeDef; locked?: boolean; name?: string; date?: string; code?: string; className?: string }) {
-  return <img src={svgDataUrl(badgeSvg(badge, { locked, name, date, code }))} alt={`${badge.name} badge`} className={className} draggable={false} />;
+export function BadgeImage({ badge, locked, name, date, code, tasks, className = '' }: { badge: BadgeDef; locked?: boolean; name?: string; date?: string; code?: string; tasks?: number; className?: string }) {
+  return <img src={svgDataUrl(badgeSvg(badge, { locked, name, date, code, tasks }))} alt={`${badge.name} badge`} className={className} draggable={false} />;
 }
 
 export function BadgeShare({ badge }: { badge: BadgeDef }) {
@@ -17,7 +17,7 @@ export function BadgeShare({ badge }: { badge: BadgeDef }) {
   const earned = state.badges[badge.id];
   const [copied, setCopied] = useState(false);
   if (!earned) return null;
-  const rec: BadgeRecord = { b: badge.id, n: state.name || user?.name || 'PQC Arcade learner', d: earned.at, c: earned.code, v: earned.via ?? 'local' };
+  const rec: BadgeRecord = { b: badge.id, n: state.name || user?.name || 'PQC Arcade learner', d: earned.at, c: earned.code, v: earned.via ?? 'local', ...(earned.tasks ? { t: earned.tasks, f: earned.done } : {}) };
   const url = verifyUrl(rec);
   return (
     <div className="space-y-3">
@@ -31,7 +31,7 @@ export function BadgeShare({ badge }: { badge: BadgeDef }) {
         />
       </label>
       <div className="grid grid-cols-2 gap-2">
-        <button className="btn justify-center text-xs" onClick={() => downloadPng(badgeSvg(badge, { name: rec.n, date: rec.d, code: rec.c }), `pqc-arcade-${badge.id}.png`)}>
+        <button className="btn justify-center text-xs" onClick={() => downloadPng(badgeSvg(badge, { name: rec.n, date: rec.d, code: rec.c, tasks: rec.t }), `pqc-arcade-${badge.id}.png`)}>
           <Download size={14} /> {t('badge.download')}
         </button>
         <button
@@ -88,7 +88,7 @@ export default function BadgeModal() {
             </button>
             <div className="mb-1 text-center font-pixel text-[10px] text-ink-soft">{earned ? t('badge.unlocked') : t('badge.locked')}</div>
             <motion.div initial={{ rotateY: 180 }} animate={{ rotateY: 0 }} transition={{ duration: 0.9 }}>
-              <BadgeImage badge={badge} locked={!earned} name={state.name || undefined} date={earned?.at} code={earned?.code} className="mx-auto w-60" />
+              <BadgeImage badge={badge} locked={!earned} name={state.name || undefined} date={earned?.at} code={earned?.code} tasks={earned?.tasks} className="mx-auto w-60" />
             </motion.div>
             <h2 className="mt-2 text-center font-display text-2xl font-bold">{badge.name}</h2>
             <p className="mb-1 text-center text-sm text-ink-soft">{badge.tagline}</p>

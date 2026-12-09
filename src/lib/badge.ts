@@ -9,7 +9,7 @@ const TIER = {
 };
 
 /** Self-contained SVG for a badge. Uses only generic fonts so it renders the same in <img> and canvas. */
-export function badgeSvg(b: BadgeDef, opts: { name?: string; date?: string; code?: string; locked?: boolean; size?: number } = {}) {
+export function badgeSvg(b: BadgeDef, opts: { name?: string; date?: string; code?: string; locked?: boolean; size?: number; tasks?: number } = {}) {
   const size = opts.size ?? 600;
   const [light, dark] = b.colors;
   const tier = TIER[b.tier];
@@ -24,6 +24,10 @@ export function badgeSvg(b: BadgeDef, opts: { name?: string; date?: string; code
   const meta =
     opts.code || opts.date
       ? `<text x="300" y="576" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="13" fill="#5b564b">${esc([opts.date, opts.code].filter(Boolean).join(' · '))}</text>`
+      : '';
+  const tasksLine =
+    opts.tasks && !locked
+      ? `<rect x="185" y="444" width="230" height="30" rx="15" fill="#fffaf0" stroke="#1d1b16" stroke-width="3"/><text x="300" y="464" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="14" letter-spacing="1.5" fill="#1d1b16">${opts.tasks}/${opts.tasks} TASKS PASSED</text>`
       : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 600 600">
   <defs>
@@ -41,7 +45,7 @@ export function badgeSvg(b: BadgeDef, opts: { name?: string; date?: string; code
   <rect x="150" y="372" width="300" height="56" rx="14" fill="#fffaf0" stroke="#1d1b16" stroke-width="4"/>
   <text x="300" y="409" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="${b.name.length > 18 ? 21 : 26}" fill="#1d1b16">${esc(b.name)}</text>
   <text x="300" y="40" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="16" letter-spacing="3" fill="#1d1b16">PQC ARCADE · ${tier.label}</text>
-  ${nameLine}${meta}
+  ${tasksLine}${nameLine}${meta}
 </svg>`;
 }
 
@@ -73,6 +77,8 @@ export interface BadgeRecord {
   d: string; // date
   c: string; // code
   v?: 'github' | 'google' | 'local'; // how the earner was signed in
+  t?: number; // lab badges: number of tasks passed (all of them)
+  f?: string; // lab badges: date the last task passed
 }
 
 export function encodeRecord(r: BadgeRecord) {
