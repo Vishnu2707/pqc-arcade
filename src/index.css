@@ -86,6 +86,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+:focus-visible {
+  outline: 3px solid var(--sky-ink);
+  outline-offset: 2px;
+}
+
 @layer components {
 /* chunky arcade card: border plus hard offset shadow */
 .arcade {

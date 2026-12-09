@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
-import { BookOpen, FlaskConical, Globe, Moon, Newspaper, Puzzle, Search, Sun, Trophy } from 'lucide-react';
-import { LANGS, useI18n, type Lang } from '../i18n';
+import { BookOpen, FlaskConical, Moon, Newspaper, Puzzle, Search, Sun, Trophy } from 'lucide-react';
+import { useI18n } from '../i18n';
+import LangPicker from './LangPicker';
 import { useProgress } from '../store/progress';
 import { ALL_LESSONS, lessonPath } from '../content/curriculum';
 import { POSTS } from '../content/blogs';
@@ -88,22 +89,6 @@ function SearchBox() {
         </div>
       )}
     </div>
-  );
-}
-
-function LangPicker() {
-  const { lang, setLang, t } = useI18n();
-  return (
-    <label className="arcade-sm flex items-center gap-1.5 px-2 py-1.5" title={t('lang.label')}>
-      <Globe size={15} />
-      <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} className="cursor-pointer bg-transparent text-xs font-bold outline-none" aria-label={t('lang.label')}>
-        {LANGS.map((l) => (
-          <option key={l.code} value={l.code} className="bg-card text-ink" title={l.label}>
-            {l.short}
-          </option>
-        ))}
-      </select>
-    </label>
   );
 }
 

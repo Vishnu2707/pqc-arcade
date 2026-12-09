@@ -6,17 +6,18 @@ import de from './de';
 import hi from './hi';
 import pt from './pt';
 
+/** To add a language: add one entry here and one dictionary file next to this one. */
 export const LANGS = [
-  { code: 'en', label: 'English', short: 'EN' },
-  { code: 'es', label: 'Español', short: 'ES' },
-  { code: 'fr', label: 'Français', short: 'FR' },
-  { code: 'de', label: 'Deutsch', short: 'DE' },
-  { code: 'pt', label: 'Português', short: 'PT' },
-  { code: 'hi', label: 'हिन्दी', short: 'HI' },
+  { code: 'en', native: 'English', english: 'English', dict: en },
+  { code: 'es', native: 'Español', english: 'Spanish', dict: es },
+  { code: 'fr', native: 'Français', english: 'French', dict: fr },
+  { code: 'de', native: 'Deutsch', english: 'German', dict: de },
+  { code: 'pt', native: 'Português', english: 'Portuguese', dict: pt },
+  { code: 'hi', native: 'हिन्दी', english: 'Hindi', dict: hi },
 ] as const;
 export type Lang = (typeof LANGS)[number]['code'];
 
-const DICTS: Record<Lang, Partial<typeof en>> = { en, es, fr, de, hi, pt };
+const DICTS = Object.fromEntries(LANGS.map((l) => [l.code, l.dict as Partial<typeof en>])) as Record<Lang, Partial<typeof en>>;
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: Key, vars?: Record<string, string | number>) => string };
 const I18nContext = createContext<Ctx | null>(null);
