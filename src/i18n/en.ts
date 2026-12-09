@@ -74,7 +74,7 @@ const en = {
   'sb.sub': 'Real post-quantum algorithms running in your browser. Nothing leaves your machine.',
 
   'blog.title': 'Blogs',
-  'blog.sub': 'Explainers, field notes and research logs on the move to quantum-safe crypto.',
+  'blog.sub': 'The latest post-quantum news from vendors, researchers and agencies, plus our own field notes.',
   'blog.read': 'Read',
   'blog.minRead': 'min read',
   'blog.back': 'All posts',
@@ -333,6 +333,23 @@ const en = {
   'sb.cert.q.unknown': 'Unknown OID',
   'sb.cert.verdictBad': 'A large enough quantum computer could forge with or recover this key. Plan to replace it with ML-DSA or SLH-DSA.',
   'sb.cert.verdictOk': 'Key and signature use post-quantum algorithms.',
+  'blog.kicker': 'Updated daily',
+  'blog.new': 'New',
+  'blog.play': 'Play video',
+  'blog.close': 'Close',
+  'blog.filter': 'Filter by type',
+  'blog.search': 'Search articles',
+  'blog.sources': 'Sources',
+  'blog.count': '{n} items shown',
+  'blog.none': 'Nothing matches these filters.',
+  'blog.outside': 'Articles open on the publisher’s site. Summaries on curated items are our own; live items show the feed’s excerpt.',
+  'blog.fieldNotes': 'Field notes',
+  'blog.fieldNotesSub': 'Longer pieces written for PQC Arcade.',
+  'blog.kind.all': 'All',
+  'blog.kind.industry': 'Industry',
+  'blog.kind.research': 'Research',
+  'blog.kind.news': 'News',
+  'blog.kind.video': 'Video',
 };
 
 export type Dict = typeof en;

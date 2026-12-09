@@ -25,11 +25,11 @@ export const POSTS: Post[] = [
 
 ## Key exchange: mostly done on the web
 
-Hybrid key exchange, X25519MLKEM768, is the default in Chrome, Edge, Firefox and Safari, and on the server side in Cloudflare, OpenSSL 3.5+, BoringSSL, AWS-LC and Go. OpenSSH made mlkem768x25519-sha256 its default in version 10.0. A large share of HTTPS traffic is already protected against harvest-now, decrypt-later.
+Chrome moved from the draft Kyber hybrid to X25519MLKEM768 in Chrome 131. By December 2026 Cloudflare reported that 73% of human connections to its network used post-quantum key agreement. OpenSSL 3.5+, BoringSSL, AWS-LC and Go all ship ML-KEM, and OpenSSH 10.0 made mlkem768x25519-sha256 its default. A large share of HTTPS traffic is already protected against harvest-now, decrypt-later.
 
 ## Signatures: the long tail
 
-Certificates are still RSA and ECDSA almost everywhere. ML-DSA signatures and keys are kilobytes rather than tens of bytes, and a full chain adds up. Work on composite certificates, Merkle Tree Certificates and trust-anchor negotiation aims to keep handshakes small.
+Certificates are still RSA and ECDSA almost everywhere. ML-DSA signatures and keys are kilobytes rather than tens of bytes, and a full chain adds up. Chrome has said it has no immediate plan to accept post-quantum X.509 certificates in its root store and is working on Merkle Tree Certificates in the IETF PLANTS group instead. Outside the web, signatures are moving faster: Android 17 adds ML-DSA to verified boot and to Keystore.
 
 ## What to do this year
 
@@ -41,7 +41,7 @@ Certificates are still RSA and ECDSA almost everywhere. ML-DSA signatures and ke
 ## Watch list
 
 - FN-DSA (FIPS 206), the compact Falcon-based signature, is still being finalised.
-- HQC, chosen in March 2025 as a code-based backup KEM, is heading through drafting.
+- HQC, chosen in March 2025 as a code-based backup KEM. NIST said it would publish a draft standard and finalise it later.
 - NIST's additional signature onramp continues to evaluate more diverse schemes.`,
   },
   {
@@ -128,15 +128,15 @@ const same = ml_kem768.decapsulate(cipherText, secretKey);
 A KEM does not authenticate anyone. Pair it with signatures or certificates, or use it inside a protocol that does, like TLS 1.3 or HPKE in an authenticated mode.`,
   },
   {
-    id: 'research-tamarin-migration',
-    title: 'Research log: formally verifying post-quantum migration paths',
-    summary: 'Using the Tamarin prover to check that hybrid handshakes stay secure at every step of a migration.',
+    id: 'research-migration-assurance',
+    title: 'Research log: formal assurance for post-quantum migration paths',
+    summary: 'Checking that hybrid handshakes stay secure at every intermediate step of a migration, not only at the end.',
     date: '2026-08-15',
     minutes: 5,
-    tags: ['research', 'formal verification', 'Tamarin', 'hybrid'],
+    tags: ['research', 'formal assurance', 'hybrid', 'migration'],
     kind: 'research',
     color: 'peach',
-    body: `This log summarises Vishnu Ajith's work on topology-driven symbolic verification of post-quantum migration paths using the Tamarin prover.
+    body: `This log summarises Vishnu Ajith's research on formal assurance of post-quantum migration paths, including hybrid deployments in cloud. The work has appeared at Springer QUANTICS and IEEE IDSTA and on IACR ePrint.
 
 ## The problem
 
@@ -144,13 +144,11 @@ Real networks do not switch algorithms in one go. Some endpoints speak hybrid ke
 
 ## The approach
 
-Model the network topology and each endpoint's supported algorithms, generate the protocol states that can occur during migration, and ask Tamarin to prove secrecy and authentication properties in each one, including when one component (classical or post-quantum) is assumed broken.
+Model the network topology and each endpoint's supported algorithms, generate the protocol states that can occur during migration, and check secrecy and authentication properties in each one, including when one component (classical or post-quantum) is assumed broken.
 
 ## Why it matters
 
-It turns "we think the rollout is safe" into a checked statement for every intermediate step, and it points at the exact configuration that would allow a downgrade.
-
-Paper venue and link: to be added.`,
+It turns "we think the rollout is safe" into a checked statement for every intermediate step, and it points at the exact configuration that would allow a downgrade.`,
   },
   {
     id: 'research-kat-fuzzing',
@@ -161,7 +159,7 @@ Paper venue and link: to be added.`,
     tags: ['research', 'fuzzing', 'LMS', 'XMSS', 'liboqs'],
     kind: 'research',
     color: 'rose',
-    body: `This log summarises Vishnu Ajith's work on KAT-seeded fuzzing of stateful hash-based signature verification in liboqs.
+    body: `This log summarises Vishnu Ajith's work on assurance of stateful hash-based signature verification in liboqs, presented at ACM PQQS.
 
 ## Idea
 
@@ -175,9 +173,7 @@ Known-answer test (KAT) vectors are valid, structured inputs. Starting a coverag
 
 ## Takeaway for builders
 
-Verification code is attack surface. Fuzz it, keep KATs in CI, and report findings through the project's security process.
-
-Paper venue and link: to be added.`,
+Verification code is attack surface. Fuzz it, keep KATs in CI, and report findings through the project's security process.`,
   },
 ];
 
