@@ -3,6 +3,7 @@ import type { SceneProps, SceneType } from '../../content/types';
 
 const net = () => import('./scenesNet');
 const math = () => import('./scenesMath');
+const ops = () => import('./scenesOps');
 
 const MAP = {
   'v2-tls': lazy(() => net().then((m) => ({ default: m.TlsPathScene }))),
@@ -15,6 +16,10 @@ const MAP = {
   'v2-lattice': lazy(() => math().then((m) => ({ default: m.LatticeExplorerScene }))),
   'v2-lwe': lazy(() => math().then((m) => ({ default: m.LweCloudScene }))),
   'v2-quantum': lazy(() => math().then((m) => ({ default: m.ShorGroverScene }))),
+  'v2-timing': lazy(() => ops().then((m) => ({ default: m.TimingScene }))),
+  'v2-cbom': lazy(() => ops().then((m) => ({ default: m.CbomScene }))),
+  'v2-qkd': lazy(() => ops().then((m) => ({ default: m.QkdScene }))),
+  'v2-crqc': lazy(() => ops().then((m) => ({ default: m.CrqcScene }))),
 } as const;
 
 export type V2Type = keyof typeof MAP;

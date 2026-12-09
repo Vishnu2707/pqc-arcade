@@ -31,7 +31,11 @@ export type SceneType =
   | 'v2-messaging'
   | 'v2-lattice'
   | 'v2-lwe'
-  | 'v2-quantum';
+  | 'v2-quantum'
+  | 'v2-timing'
+  | 'v2-cbom'
+  | 'v2-qkd'
+  | 'v2-crqc';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type SceneProps = Record<string, any>;

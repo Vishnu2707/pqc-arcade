@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { SceneShell, Segmented, Slider, Toggle, VH, VW, beatP, cssVar, useHiDpiCanvas, useTimeline, type Beat } from './engine';
 import { Tag, svgPoint, type Pt } from './net';
 import type { V2Props } from './scenesNet';
+import { gauss, rng } from './rand';
 
 /* ================= 2D lattice explorer ================= */
 
@@ -161,21 +162,6 @@ export function LatticeExplorerScene({ s, paused, label }: V2Props) {
 
 /* ================= LWE noise cloud (canvas) ================= */
 
-function gauss(rand: () => number) {
-  // Box-Muller
-  const u = Math.max(1e-9, rand());
-  const v = rand();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-}
-function rng(seed: number) {
-  let x = seed >>> 0 || 1;
-  return () => {
-    x ^= x << 13;
-    x ^= x >>> 17;
-    x ^= x << 5;
-    return (x >>> 0) / 4294967296;
-  };
-}
 
 export function LweCloudScene({ s, paused, label }: V2Props) {
   const q = 3329; // the ML-KEM modulus
