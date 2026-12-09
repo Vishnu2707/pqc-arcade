@@ -23,6 +23,7 @@
   --rose: #ffd0d6;
   --rose-ink: #b3263a;
   --shadow: #1d1b16;
+  --grid-dot: rgba(29, 27, 22, 0.22);
 }
 
 .dark {
@@ -46,6 +47,7 @@
   --rose: #5a2029;
   --rose-ink: #ff9eac;
   --shadow: #000000;
+  --grid-dot: rgba(238, 233, 220, 0.16);
 }
 
 @theme inline {
@@ -157,6 +159,30 @@ body {
     linear-gradient(150deg, var(--grid) 1px, transparent 1px);
   background-size: 28px 16px;
 }
+}
+
+.scene-dots {
+  background-color: var(--paper-2);
+  background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+.ctl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+.ctl:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+.scrub {
+  accent-color: var(--lilac-ink);
 }
 
 .scroll-thin::-webkit-scrollbar {
