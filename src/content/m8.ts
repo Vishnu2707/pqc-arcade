@@ -196,7 +196,7 @@ const m8: Module = {
           title: 'The official clocks',
           body: [
             'NIST IR 8547 (final, October 2026) deprecates quantum-vulnerable RSA, ECDSA, EdDSA, DH and ECDH after **2030** and disallows them after **2035**. The UK NCSC sets milestones: discovery and a plan by **2028**, priority migrations by **2031**, completion by **2035**.',
-            'The EU coordinated roadmap asks member states to take first steps by the end of **2026** and move high-risk use cases by the end of **2030**. The NSA’s **CNSA 2.0** suite (ML-KEM-1024, ML-DSA-87, LMS and XMSS) sets its own schedule for national security systems.',
+            'The EU coordinated roadmap asks member states to take first steps by the end of **2026** and move high-risk use cases by the end of **2030**. In the US, the NSA’s **CNSA 2.0** guidance sets a separate schedule for national security systems.',
           ],
           scene: 'timeline',
           s: {},

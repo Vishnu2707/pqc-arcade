@@ -212,7 +212,7 @@ interface Asset {
 }
 const ASSETS: Asset[] = [
   { id: 'web', name: 'Web shop', kind: 'cdn', x: 140, y: 120, alg: 'TLS 1.3, X25519 + ECDSA P-256', use: 'key exchange', vulnerable: true, shelf: 2, effort: 1, owner: 'CDN provider' },
-  { id: 'api', name: 'Partner API', kind: 'server', x: 330, y: 120, alg: 'mTLS, ECDHE + RSA-2048', use: 'key exchange', vulnerable: true, shelf: 7, effort: 3, owner: 'Platform team' },
+  { id: 'api', name: 'Partner API', kind: 'server', x: 330, y: 120, alg: 'mTLS, ECDHE + RSA-2048', use: 'key exchange', vulnerable: true, shelf: 7, effort: 4, owner: 'Platform team' },
   { id: 'vpn', name: 'Branch VPN', kind: 'sdwan', x: 520, y: 120, alg: 'IKEv2, DH group 14', use: 'key exchange', vulnerable: true, shelf: 10, effort: 3, owner: 'Network team' },
   { id: 'ssh', name: 'Admin SSH', kind: 'laptop', x: 710, y: 120, alg: 'curve25519-sha256, Ed25519 host keys', use: 'key exchange', vulnerable: true, shelf: 3, effort: 1, owner: 'Ops' },
   { id: 'db', name: 'Customer DB', kind: 'server', x: 140, y: 290, alg: 'AES-256-GCM at rest', use: 'encryption', vulnerable: false, shelf: 25, effort: 0, owner: 'Data team' },
@@ -488,10 +488,10 @@ export function CrqcScene({ s, paused, label }: V2Props) {
           tl.t >= 2 + i ? (
             <g key={e.label}>
               <circle cx={X(e.qubits)} cy={Y(e.hours)} r={9} fill={i ? 'var(--rose)' : 'var(--lemon)'} stroke="var(--ink)" strokeWidth={2} />
-              <text x={X(e.qubits) + 14} y={Y(e.hours) - 10} fontSize={12} fontWeight={700}>
+              <text x={X(e.qubits) + (i ? 14 : -14)} y={Y(e.hours) - 10} fontSize={12} fontWeight={700} textAnchor={i ? 'start' : 'end'}>
                 {e.label}
               </text>
-              <text x={X(e.qubits) + 14} y={Y(e.hours) + 6} fontSize={11}>
+              <text x={X(e.qubits) + (i ? 14 : -14)} y={Y(e.hours) + 6} fontSize={11} textAnchor={i ? 'start' : 'end'}>
                 {i ? '< 1M qubits, < 1 week, 0.1% error' : '20M qubits, 8 hours, 0.1% error'}
               </text>
             </g>

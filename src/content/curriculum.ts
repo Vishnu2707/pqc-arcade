@@ -9,9 +9,10 @@ import m8 from './m8';
 import m9 from './m9';
 import m10 from './m10';
 import m11 from './m11';
+import m12 from './m12';
 import type { Lesson, Module } from './types';
 
-export const MODULES: Module[] = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11];
+export const MODULES: Module[] = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12];
 
 export interface LessonRef {
   lesson: Lesson;
