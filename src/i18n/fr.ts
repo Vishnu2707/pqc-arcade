@@ -3,13 +3,9 @@ const fr: Partial<Dict> = {
   'nav.learn': 'Apprendre', 'nav.challenges': 'Défis', 'nav.sandbox': 'Bac à sable', 'nav.blogs': 'Blog',
   'nav.profile': 'Ma progression', 'nav.search': 'Rechercher leçons et concepts...', 'dev.builtBy': 'créé par',
   'theme.toggle': 'Basculer le mode sombre', 'lang.label': 'Langue',
-  'home.kicker': 'Gratuit · Open source · Dans votre navigateur',
   'home.title': 'Apprenez la cryptographie post-quantique en jouant.',
-  'home.sub': 'Commencez par les codes secrets et terminez avec ML-KEM, ML-DSA, SLH-DSA et le TLS hybride. Leçons animées, défis pratiques, vraie PQC dans le navigateur et badges à partager sur LinkedIn.',
-  'home.start': 'Commencer', 'home.continue': 'Reprendre où vous en étiez', 'home.challenges': 'Essayer un défi',
-  'home.modules': 'Le cours', 'home.how': 'Comment ça marche',
-  'home.how1': 'Avancez dans des leçons animées. Chaque étape change la scène pour montrer l’idée.',
-  'home.how2': 'Répondez à des questions rapides pour gagner de l’XP et monter de niveau.',
+  'home.start': 'Commencer', 'home.continue': 'Reprendre où vous en étiez',
+  'home.modules': 'Le cours',
   'home.how3': 'Réussissez des défis pour débloquer des badges à montrer sur LinkedIn.',
   'home.stat.lessons': 'leçons', 'home.stat.challenges': 'défis', 'home.stat.badges': 'badges',
   'learn.course': 'Cours', 'learn.lessons': 'leçons', 'learn.lessonOf': 'Leçon {n} sur {total}', 'learn.min': 'min',
@@ -39,5 +35,6 @@ const fr: Partial<Dict> = {
   'auth.notConfigured': 'La connexion n’est pas encore configurée ici. Votre progression reste dans ce navigateur.',
   'auth.claimTitle': 'Connectez-vous pour obtenir des badges', 'auth.claimWhy': 'Apprendre ne demande aucun compte. Les badges sont émis à une connexion GitHub ou Google pour que le nom soit réel.', 'auth.signedInBadges': 'Les badges obtenus sont émis à ce compte.', 'auth.pending': '{n} badge(s) en attente : connectez-vous pour les obtenir.',
   'dev.title': 'À propos du développeur',
+  'learn.intro': 'Des leçons animées et courtes sur la cryptographie post-quantique, des codes secrets à ML-KEM. Sans compte.',
 };
 export default fr;

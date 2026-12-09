@@ -38,12 +38,6 @@ const TAG_STYLE: Record<StepTag, string> = {
 
 const toneCls = (t?: Stat['tone']) => (t === 'bad' ? 'text-rose-ink' : t === 'good' ? 'text-mint-ink' : t === 'warn' ? 'text-lemon-ink' : '');
 
-export function LearnIndex() {
-  const { state } = useProgress();
-  const target = state.last && LESSON_BY_ID.has(state.last.lesson) ? lessonPath(state.last.lesson, state.last.step) : lessonPath(ALL_LESSONS[0].lesson.id);
-  return <Navigate to={target} replace />;
-}
-
 function Sidebar({ current }: { current: string }) {
   const { t } = useI18n();
   const { state } = useProgress();
@@ -239,7 +233,7 @@ export default function Learn() {
   });
 
   const sceneProps = useMemo(() => step?.s ?? {}, [step]);
-  if (!ref || !lesson || !step) return <Navigate to="/learn" replace />;
+  if (!ref || !lesson || !step) return <Navigate to="/" replace />;
   const seen = state.steps[lesson.id] ?? [];
   const levelKey = `level.${lesson.level}` as const;
   const sceneType = step.scene ?? lesson.scene;

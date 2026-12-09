@@ -3,13 +3,9 @@ const es: Partial<Dict> = {
   'nav.learn': 'Aprender', 'nav.challenges': 'Retos', 'nav.sandbox': 'Laboratorio', 'nav.blogs': 'Blog',
   'nav.profile': 'Mi progreso', 'nav.search': 'Buscar lecciones y conceptos...', 'dev.builtBy': 'creado por',
   'theme.toggle': 'Cambiar modo oscuro', 'lang.label': 'Idioma',
-  'home.kicker': 'Gratis · Código abierto · Funciona en tu navegador',
   'home.title': 'Aprende criptografía post-cuántica jugando.',
-  'home.sub': 'Empieza con códigos secretos y termina con ML-KEM, ML-DSA, SLH-DSA y TLS híbrido. Lecciones animadas, retos prácticos, PQC real en tu navegador e insignias para LinkedIn.',
-  'home.start': 'Empezar', 'home.continue': 'Continuar donde lo dejaste', 'home.challenges': 'Probar un reto',
-  'home.modules': 'El curso', 'home.how': 'Cómo funciona',
-  'home.how1': 'Avanza por lecciones animadas. Cada paso cambia la escena para que veas la idea.',
-  'home.how2': 'Responde preguntas rápidas para ganar XP y subir de nivel.',
+  'home.start': 'Empezar', 'home.continue': 'Continuar donde lo dejaste',
+  'home.modules': 'El curso',
   'home.how3': 'Supera retos para desbloquear insignias y compártelas en LinkedIn.',
   'home.stat.lessons': 'lecciones', 'home.stat.challenges': 'retos', 'home.stat.badges': 'insignias',
   'learn.course': 'Curso', 'learn.lessons': 'lecciones', 'learn.lessonOf': 'Lección {n} de {total}', 'learn.min': 'min',
@@ -39,5 +35,6 @@ const es: Partial<Dict> = {
   'auth.notConfigured': 'El inicio de sesión aún no está configurado aquí. Tu progreso se guarda en este navegador.',
   'auth.claimTitle': 'Inicia sesión para ganar insignias', 'auth.claimWhy': 'Aprender no necesita cuenta. Las insignias se emiten a un inicio de sesión de GitHub o Google para que el nombre sea real.', 'auth.signedInBadges': 'Las insignias que ganes se emiten a esta cuenta.', 'auth.pending': '{n} insignia(s) en espera: inicia sesión para reclamarlas.',
   'dev.title': 'Sobre el desarrollador',
+  'learn.intro': 'Lecciones animadas y breves sobre criptografía post-cuántica, de los códigos secretos a ML-KEM. Sin cuenta.',
 };
 export default es;

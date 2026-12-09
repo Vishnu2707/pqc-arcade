@@ -140,11 +140,12 @@ export default function Layout() {
   const [dark, setDark] = useTheme();
   const loc = useLocation();
   const isLearn = loc.pathname.startsWith('/learn/');
+  const learnActive = loc.pathname === '/' || loc.pathname.startsWith('/learn');
   useEffect(() => {
     if (!isLearn) window.scrollTo(0, 0);
   }, [loc.pathname, isLearn]);
   const nav = [
-    { to: '/learn', label: t('nav.learn'), icon: BookOpen, bg: 'bg-mint' },
+    { to: '/', label: t('nav.learn'), icon: BookOpen, bg: 'bg-mint' },
     { to: '/challenges', label: t('nav.challenges'), icon: Puzzle, bg: 'bg-lilac' },
     { to: '/sandbox', label: t('nav.sandbox'), icon: FlaskConical, bg: 'bg-sky' },
     { to: '/blogs', label: t('nav.blogs'), icon: Newspaper, bg: 'bg-peach' },
@@ -169,7 +170,7 @@ export default function Layout() {
                 to={n.to}
                 className={({ isActive }) =>
                   `flex items-center gap-1.5 rounded-xl border-2 px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition md:px-3.5 md:text-sm ${
-                    isActive || (n.to === '/learn' && isLearn) ? `${n.bg} border-ink shadow-[3px_3px_0_var(--shadow)]` : 'border-transparent hover:border-line'
+                    (n.to === '/' ? learnActive : isActive) ? `${n.bg} border-ink shadow-[3px_3px_0_var(--shadow)]` : 'border-transparent hover:border-line'
                   }`
                 }
               >
@@ -216,7 +217,7 @@ export default function Layout() {
       )}
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t-2 border-ink bg-paper sm:hidden" aria-label="Main mobile">
         {nav.map((n) => (
-          <NavLink key={n.to} to={n.to} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[10px] font-bold ${isActive || (n.to === '/learn' && isLearn) ? n.bg : ''}`}>
+          <NavLink key={n.to} to={n.to} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[10px] font-bold ${(n.to === '/' ? learnActive : isActive) ? n.bg : ''}`}>
             <n.icon size={18} />
             {n.label}
           </NavLink>

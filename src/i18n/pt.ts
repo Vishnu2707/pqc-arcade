@@ -3,13 +3,9 @@ const pt: Partial<Dict> = {
   'nav.learn': 'Aprender', 'nav.challenges': 'Desafios', 'nav.sandbox': 'Sandbox', 'nav.blogs': 'Blog',
   'nav.profile': 'Meu progresso', 'nav.search': 'Buscar lições e conceitos...', 'dev.builtBy': 'criado por',
   'theme.toggle': 'Alternar modo escuro', 'lang.label': 'Idioma',
-  'home.kicker': 'Grátis · Código aberto · Roda no navegador',
   'home.title': 'Aprenda criptografia pós-quântica jogando.',
-  'home.sub': 'Comece com códigos secretos e termine com ML-KEM, ML-DSA, SLH-DSA e TLS híbrido. Lições animadas, desafios práticos, PQC real no navegador e selos para o LinkedIn.',
-  'home.start': 'Começar', 'home.continue': 'Continuar de onde parou', 'home.challenges': 'Tentar um desafio',
-  'home.modules': 'O curso', 'home.how': 'Como funciona',
-  'home.how1': 'Avance por lições animadas. Cada passo muda a cena para você ver a ideia.',
-  'home.how2': 'Responda perguntas rápidas para ganhar XP e subir de nível.',
+  'home.start': 'Começar', 'home.continue': 'Continuar de onde parou',
+  'home.modules': 'O curso',
   'home.how3': 'Vença desafios para liberar selos e mostrá-los no LinkedIn.',
   'home.stat.lessons': 'lições', 'home.stat.challenges': 'desafios', 'home.stat.badges': 'selos',
   'learn.course': 'Curso', 'learn.lessons': 'lições', 'learn.lessonOf': 'Lição {n} de {total}', 'learn.min': 'min',
@@ -39,5 +35,6 @@ const pt: Partial<Dict> = {
   'auth.notConfigured': 'O login ainda não está configurado aqui. Seu progresso fica salvo neste navegador.',
   'auth.claimTitle': 'Entre para ganhar selos', 'auth.claimWhy': 'Aprender não exige conta. Os selos são emitidos para um login do GitHub ou Google para que o nome seja real.', 'auth.signedInBadges': 'Os selos que você ganhar são emitidos para esta conta.', 'auth.pending': '{n} selo(s) aguardando: entre para resgatar.',
   'dev.title': 'Sobre o desenvolvedor',
+  'learn.intro': 'Lições animadas e curtas sobre criptografia pós-quântica, de códigos secretos ao ML-KEM. Sem conta.',
 };
 export default pt;

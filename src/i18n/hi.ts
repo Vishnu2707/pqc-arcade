@@ -3,13 +3,9 @@ const hi: Partial<Dict> = {
   'nav.learn': 'सीखें', 'nav.challenges': 'चुनौतियाँ', 'nav.sandbox': 'सैंडबॉक्स', 'nav.blogs': 'ब्लॉग',
   'nav.profile': 'मेरी प्रगति', 'nav.search': 'पाठ और विषय खोजें...', 'dev.builtBy': 'निर्माता',
   'theme.toggle': 'डार्क मोड बदलें', 'lang.label': 'भाषा',
-  'home.kicker': 'मुफ़्त · ओपन सोर्स · आपके ब्राउज़र में',
   'home.title': 'खेल-खेल में पोस्ट-क्वांटम क्रिप्टोग्राफी सीखें।',
-  'home.sub': 'गुप्त कोड से शुरू करें और ML-KEM, ML-DSA, SLH-DSA और हाइब्रिड TLS तक पहुँचें। एनिमेटेड पाठ, अभ्यास पहेलियाँ, ब्राउज़र में असली PQC, और LinkedIn पर दिखाने लायक बैज।',
-  'home.start': 'सीखना शुरू करें', 'home.continue': 'जहाँ छोड़ा था वहीं से', 'home.challenges': 'कोई चुनौती आज़माएँ',
-  'home.modules': 'पाठ्यक्रम', 'home.how': 'यह कैसे काम करता है',
-  'home.how1': 'एनिमेटेड पाठों में कदम-दर-कदम आगे बढ़ें। हर कदम पर दृश्य बदलता है।',
-  'home.how2': 'छोटे सवालों के जवाब देकर XP कमाएँ और लेवल बढ़ाएँ।',
+  'home.start': 'सीखना शुरू करें', 'home.continue': 'जहाँ छोड़ा था वहीं से',
+  'home.modules': 'पाठ्यक्रम',
   'home.how3': 'चुनौतियाँ जीतकर बैज पाएँ और उन्हें LinkedIn पर साझा करें।',
   'home.stat.lessons': 'पाठ', 'home.stat.challenges': 'चुनौतियाँ', 'home.stat.badges': 'बैज',
   'learn.course': 'पाठ्यक्रम', 'learn.lessons': 'पाठ', 'learn.lessonOf': 'पाठ {n} / {total}', 'learn.min': 'मिनट',
@@ -39,5 +35,6 @@ const hi: Partial<Dict> = {
   'auth.notConfigured': 'यहाँ साइन-इन अभी सेट नहीं है। आपकी प्रगति इस ब्राउज़र में सहेजी जाती है।',
   'auth.claimTitle': 'बैज पाने के लिए साइन इन करें', 'auth.claimWhy': 'सीखने के लिए खाते की ज़रूरत नहीं। बैज GitHub या Google साइन-इन पर जारी होते हैं ताकि नाम असली हो।', 'auth.signedInBadges': 'आपके बैज इस खाते पर जारी होते हैं।', 'auth.pending': '{n} बैज इंतज़ार में: पाने के लिए साइन इन करें।',
   'dev.title': 'डेवलपर के बारे में',
+  'learn.intro': 'पोस्ट-क्वांटम क्रिप्टोग्राफी पर छोटे एनिमेटेड पाठ, गुप्त कोड से ML-KEM तक। कोई खाता ज़रूरी नहीं।',
 };
 export default hi;

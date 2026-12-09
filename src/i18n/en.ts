@@ -8,18 +8,10 @@ const en = {
   'dev.builtBy': 'built by',
   'theme.toggle': 'Toggle dark mode',
   'lang.label': 'Language',
-
-  'home.kicker': 'Free · Open source · Runs in your browser',
   'home.title': 'Learn post-quantum cryptography by playing.',
-  'home.sub':
-    'Start from secret codes and finish with ML-KEM, ML-DSA, SLH-DSA and hybrid TLS. Animated lessons, hands-on puzzles, real PQC in your browser, and badges you can show on LinkedIn.',
   'home.start': 'Start learning',
   'home.continue': 'Continue where you left off',
-  'home.challenges': 'Try a challenge',
   'home.modules': 'The course',
-  'home.how': 'How it works',
-  'home.how1': 'Step through animated lessons. Each step changes the scene so you see the idea, not just read it.',
-  'home.how2': 'Answer quick checks to earn XP and level up from Qubit Rookie to Quantum-Safe Architect.',
   'home.how3': 'Beat challenges to unlock badges. Download them or add them to your LinkedIn profile.',
   'home.stat.lessons': 'lessons',
   'home.stat.challenges': 'challenges',
@@ -114,6 +106,7 @@ const en = {
   'xp.gained': '+{n} XP',
   'footer.note': 'PQC Arcade is free and open source. Content reflects NIST FIPS 203, 204 and 205 (August 2024).',
   'dev.title': 'About the developer',
+  'learn.intro': 'Short animated lessons on post-quantum cryptography, from secret codes to ML-KEM. No account needed.',
 };
 
 export type Dict = typeof en;

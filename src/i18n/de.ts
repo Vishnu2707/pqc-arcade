@@ -3,13 +3,9 @@ const de: Partial<Dict> = {
   'nav.learn': 'Lernen', 'nav.challenges': 'Challenges', 'nav.sandbox': 'Sandbox', 'nav.blogs': 'Blog',
   'nav.profile': 'Mein Fortschritt', 'nav.search': 'Lektionen und Begriffe suchen...', 'dev.builtBy': 'gebaut von',
   'theme.toggle': 'Dunkelmodus umschalten', 'lang.label': 'Sprache',
-  'home.kicker': 'Kostenlos · Open Source · Läuft im Browser',
   'home.title': 'Post-Quanten-Kryptografie spielerisch lernen.',
-  'home.sub': 'Starte bei Geheimschriften und ende bei ML-KEM, ML-DSA, SLH-DSA und hybridem TLS. Animierte Lektionen, praktische Rätsel, echte PQC im Browser und Abzeichen für LinkedIn.',
-  'home.start': 'Loslegen', 'home.continue': 'Weitermachen', 'home.challenges': 'Challenge ausprobieren',
-  'home.modules': 'Der Kurs', 'home.how': 'So funktioniert es',
-  'home.how1': 'Gehe Schritt für Schritt durch animierte Lektionen. Jeder Schritt verändert die Szene.',
-  'home.how2': 'Beantworte kurze Fragen, sammle XP und steige im Level auf.',
+  'home.start': 'Loslegen', 'home.continue': 'Weitermachen',
+  'home.modules': 'Der Kurs',
   'home.how3': 'Meistere Challenges, schalte Abzeichen frei und teile sie auf LinkedIn.',
   'home.stat.lessons': 'Lektionen', 'home.stat.challenges': 'Challenges', 'home.stat.badges': 'Abzeichen',
   'learn.course': 'Kurs', 'learn.lessons': 'Lektionen', 'learn.lessonOf': 'Lektion {n} von {total}', 'learn.min': 'Min',
@@ -39,5 +35,6 @@ const de: Partial<Dict> = {
   'auth.notConfigured': 'Die Anmeldung ist hier noch nicht eingerichtet. Dein Fortschritt bleibt in diesem Browser.',
   'auth.claimTitle': 'Anmelden, um Abzeichen zu erhalten', 'auth.claimWhy': 'Zum Lernen brauchst du kein Konto. Abzeichen werden an eine GitHub- oder Google-Anmeldung ausgestellt, damit der Name echt ist.', 'auth.signedInBadges': 'Abzeichen werden an dieses Konto ausgestellt.', 'auth.pending': '{n} Abzeichen warten: melde dich an, um sie abzuholen.',
   'dev.title': 'Über den Entwickler',
+  'learn.intro': 'Kurze animierte Lektionen zur Post-Quanten-Kryptografie, von Geheimcodes bis ML-KEM. Ohne Konto.',
 };
 export default de;
