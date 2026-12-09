@@ -16,6 +16,10 @@ const VIEWS: Record<string, React.LazyExoticComponent<ComponentType>> = {
   lattice: lazy(() => import('../sandbox/LatticeLab')),
   lwe: lazy(() => import('../sandbox/LweLab')),
   hashsig: lazy(() => import('../sandbox/HashSigLab')),
+  handshake: lazy(() => import('../sandbox/HandshakeLab')),
+  bench: lazy(() => import('../sandbox/BenchLab')),
+  mosca: lazy(() => import('../sandbox/MoscaLab')),
+  cert: lazy(() => import('../sandbox/CertLab')),
 };
 
 export default function Sandbox() {

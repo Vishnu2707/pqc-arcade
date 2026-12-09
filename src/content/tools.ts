@@ -78,7 +78,44 @@ export const TOOLS: Tool[] = [
     tryThis: 'Sign two different messages with the same key, then ask the worker to forge a third. Then pick a leaf and follow its authentication path to the root.',
     tint: 'lemon',
     worker: true,
-  }
+  },
+  {
+    id: 'handshake',
+    title: 'Handshake Builder',
+    blurb: 'Pick a key exchange and signatures, then see the TLS 1.3 byte budget, packets and round trips.',
+    tags: ['TLS 1.3', 'QUIC', 'MTU', 'certificates'],
+    see: 'An approximate size model of a full TLS 1.3 handshake. Key shares and signatures use exact algorithm sizes; names, extensions and framing are rough fixed costs.',
+    tryThis: 'Keep X25519MLKEM768 and move every certificate to ML-DSA-65. Then try SLH-DSA-128s for the root and intermediate and watch the round-trip check.',
+    tint: 'sky',
+  },
+  {
+    id: 'bench',
+    title: 'Benchmark Bench',
+    blurb: 'Time keygen, sign or encapsulate, and verify or decapsulate on this device, in a worker.',
+    tags: ['performance', 'ML-KEM', 'ML-DSA', 'SLH-DSA'],
+    see: 'Median times over N runs on your own device, with each job in a Web Worker so the page stays responsive. The bars use a log scale because the spread is wide.',
+    tryThis: 'Run with 20 rounds and compare ML-DSA-65 signing with SLH-DSA-128f. Then compare ML-KEM-768 with X25519.',
+    tint: 'mint',
+    worker: true,
+  },
+  {
+    id: 'mosca',
+    title: 'Mosca Calculator',
+    blurb: 'Shelf-life, migration time and a threat estimate in. A risk timeline out.',
+    tags: ['Mosca', 'risk', 'planning'],
+    see: 'Mosca’s inequality on a timeline. If data must stay secret for x years and migration takes y years, anything sent before migration ends is exposed when a quantum computer arrives at z.',
+    tryThis: 'Load the health records preset and find the smallest z that keeps you safe. Expert estimates for z differ, so try several values.',
+    tint: 'peach',
+  },
+  {
+    id: 'cert',
+    title: 'Certificate Inspector',
+    blurb: 'Paste a PEM certificate and see its algorithms, key sizes and quantum risk.',
+    tags: ['X.509', 'PKI', 'ML-DSA'],
+    see: 'Each certificate in the PEM text is decoded in your browser. Algorithms are named from their OIDs, including the ML-DSA, SLH-DSA and ML-KEM identifiers.',
+    tryThis: 'Compare the size of the ECDSA sample with the ML-DSA-65 sample. Then paste a certificate exported from your own browser.',
+    tint: 'rose',
+  },
 ];
 
 export const TOOL_BY_ID = new Map(TOOLS.map((t) => [t.id, t]));
