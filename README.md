@@ -61,6 +61,20 @@ The verify page shows what the link encodes: badge, name, date, credential ID an
 
 Routing uses the URL hash and a relative base, so the same build works at a domain root or a sub-path.
 
+## Blogs feed and daily rebuild
+
+The Blogs page mixes a curated list (`src/content/curated.ts`) with a live feed. The live feed is built, not fetched in the browser: `scripts/fetch-feeds.mjs` runs before every build (`prebuild`), reads the RSS and Atom feeds in `scripts/feeds.config.mjs`, keeps post-quantum items, and writes `src/content/feed.generated.json` (not committed). A failed feed is skipped. If every feed fails, the page shows the curated list only.
+
+To keep the feed fresh, `.github/workflows/daily-rebuild.yml` calls a Vercel deploy hook once a day. It commits nothing. To set it up:
+
+1. In Vercel, open the project, then Settings > Git > Deploy Hooks. Create a hook for the `main` branch and copy its URL.
+2. In GitHub, open the repo, then Settings > Secrets and variables > Actions. Add a repository secret named `VERCEL_DEPLOY_HOOK_URL` with that URL.
+3. Run the workflow once from the Actions tab to check it.
+
+Without the secret the workflow does nothing and exits cleanly.
+
+`npm run check:links` checks every curated article, image and video (HTTP 200 after redirects, title match, YouTube oEmbed). `FEEDS_OFFLINE=1 npm run build` builds without touching the network.
+
 ## Adding content
 
 - Lessons: `src/content/m1.ts` to `m8.ts`. Each step picks a scene (`src/scenes/`) and passes props to it.
