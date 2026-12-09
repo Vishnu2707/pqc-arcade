@@ -53,5 +53,7 @@ const de: Partial<Dict> = {
   'search.hint.open': 'öffnen',
   'search.hint.newTab': 'neuer Tab',
   'search.totals': '{l} Lektionen · {s} Schritte · {c} Begriffe',
+  'learn.deeper': 'Vertiefung',
+  'learn.sources': 'Quellen',
 };
 export default de;

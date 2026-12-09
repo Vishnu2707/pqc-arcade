@@ -138,7 +138,8 @@ const m4: Module = {
           body: [
             'Remember: factoring N reduces to finding the period r of aˣ mod N. Classically this takes about as long as factoring itself.',
           ],
-          s: { a: 7, N: 33, stage: 1 },
+          scene: 'v2-quantum',
+          s: { beat: 0, N: '15' },
         },
         {
           label: 'Superpose',
@@ -158,7 +159,8 @@ const m4: Module = {
             'A **quantum Fourier transform** turns "evenly spaced by r" into peaks at multiples of 1/r. Interference makes those peaks likely and everything else unlikely.',
             'Measure, do a little classical maths, and r drops out. Factoring follows. The work grows only polynomially with the size of N.',
           ],
-          s: { a: 7, N: 33, stage: 3, fourier: true },
+          scene: 'v2-quantum',
+          s: { beat: 1, N: '15' },
           stats: [{ label: 'Speed-up', value: 'exponential', tone: 'bad' }],
         },
         {
@@ -169,8 +171,8 @@ const m4: Module = {
             'Any scheme built on factoring or discrete logarithms: **RSA**, **Diffie-Hellman**, **DSA**, **ECDH** (X25519, P-256), **ECDSA** and **EdDSA**.',
             'That covers nearly all public-key crypto deployed today: TLS, SSH, VPNs, code signing, certificates and cryptocurrencies.',
           ],
-          scene: 'keyspace',
-          s: { table: true },
+          scene: 'v2-quantum',
+          s: { beat: 2, N: '21' },
         },
         {
           label: 'Grover',
@@ -180,8 +182,8 @@ const m4: Module = {
             'Grover’s algorithm searches an unstructured space of size N in about √N steps by repeatedly amplifying the right answer.',
             'It only halves the bit-security of keys and hashes, and it is hard to parallelise. Using **AES-256** and **SHA-384/512** or SHA3 keeps a big margin.',
           ],
-          scene: 'qubit',
-          s: { mode: 'grover' },
+          scene: 'v2-quantum',
+          s: { beat: 3 },
         },
         {
           label: 'Recap',
@@ -191,8 +193,8 @@ const m4: Module = {
             'Shor breaks RSA and elliptic curves completely. Grover dents AES and hashes slightly. So we need **new public-key algorithms** built on problems with no hidden period.',
             'The leading family uses **lattices**. Let us go and walk on one.',
           ],
-          scene: 'keyspace',
-          s: { table: true },
+          scene: 'v2-quantum',
+          s: { beat: 4, bits: 128 },
         },
       ],
       quiz: [

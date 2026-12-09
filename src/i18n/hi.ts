@@ -53,5 +53,7 @@ const hi: Partial<Dict> = {
   'search.hint.open': 'खोलें',
   'search.hint.newTab': 'नया टैब',
   'search.totals': '{l} पाठ · {s} चरण · {c} अवधारणाएँ',
+  'learn.deeper': 'गहराई से',
+  'learn.sources': 'स्रोत',
 };
 export default hi;

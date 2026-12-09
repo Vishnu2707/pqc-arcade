@@ -23,6 +23,7 @@ import {
 import { ALL_LESSONS, LESSON_BY_ID, MODULES, TOTAL_LESSONS, lessonPath } from '../content/curriculum';
 import type { Lesson, Stat, StepTag } from '../content/types';
 import SceneHost from '../scenes/SceneHost';
+import V2Host, { isV2, type V2Type } from '../scenes/v2/V2Host';
 import { Rich, TONE_BG } from '../components/ui';
 import { useI18n } from '../i18n';
 import { useProgress } from '../store/progress';
@@ -241,6 +242,7 @@ export default function Learn() {
   const seen = state.steps[lesson.id] ?? [];
   const levelKey = `level.${lesson.level}` as const;
   const sceneType = step.scene ?? lesson.scene;
+  const v2 = isV2(sceneType);
 
   return (
     <div className="grid lg:h-[calc(100vh-62px)] lg:grid-cols-[270px_minmax(0,1fr)_330px] xl:grid-cols-[290px_minmax(0,1fr)_360px]">
@@ -289,26 +291,42 @@ export default function Learn() {
             </div>
           </div>
 
-          <div className="paper-grid relative mt-3 min-h-[320px] flex-1 overflow-hidden rounded-xl border-2 border-ink">
-            <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-2">
+          {v2 && (step.stats ?? []).length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
               {(step.stats ?? []).map((st) => (
-                <motion.div key={st.label + st.value} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="arcade-sm min-w-[100px] px-3 py-1.5">
+                <div key={st.label + st.value} className="arcade-sm min-w-[100px] px-3 py-1">
                   <div className="text-[9.5px] font-bold tracking-wider text-ink-soft uppercase">{st.label}</div>
                   <div className={`text-sm font-bold ${toneCls(st.tone)}`}>{st.value}</div>
-                </motion.div>
+                </div>
               ))}
             </div>
-            <div className="absolute top-3 right-3 z-10 flex gap-2">
-              <button className="btn !px-2.5 !py-1 text-xs" onClick={() => setReplayKey((k) => k + 1)}>
-                <RotateCcw size={13} /> <span className="hidden sm:inline">{t('learn.replay')}</span>
-              </button>
-              <button className="btn !px-2.5 !py-1 text-xs" onClick={() => setPaused((p) => !p)}>
-                {paused ? <Play size={13} /> : <Pause size={13} />} <span className="hidden sm:inline">{paused ? t('learn.play') : t('learn.pause')}</span>
-              </button>
-            </div>
-            <div className="absolute inset-0 pt-12">
-              <SceneHost key={`${lesson.id}-${sceneType}-${replayKey}-${sceneType === lesson.scene ? 'same' : stepIdx}`} type={sceneType} s={sceneProps} paused={paused} label={step.title} />
-            </div>
+          )}
+          <div className={`relative mt-3 min-h-[360px] flex-1 overflow-hidden rounded-xl border-2 border-ink ${v2 ? '' : 'paper-grid'}`}>
+            {v2 ? (
+              <V2Host key={`${lesson.id}-${stepIdx}`} type={sceneType as V2Type} s={sceneProps} paused={paused} label={step.title} />
+            ) : (
+              <>
+                <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-2">
+                  {(step.stats ?? []).map((st) => (
+                    <motion.div key={st.label + st.value} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="arcade-sm min-w-[100px] px-3 py-1.5">
+                      <div className="text-[9.5px] font-bold tracking-wider text-ink-soft uppercase">{st.label}</div>
+                      <div className={`text-sm font-bold ${toneCls(st.tone)}`}>{st.value}</div>
+                    </motion.div>
+                  ))}
+                </div>
+                <div className="absolute top-3 right-3 z-10 flex gap-2">
+                  <button className="btn !px-2.5 !py-1 text-xs" onClick={() => setReplayKey((k) => k + 1)}>
+                    <RotateCcw size={13} /> <span className="hidden sm:inline">{t('learn.replay')}</span>
+                  </button>
+                  <button className="btn !px-2.5 !py-1 text-xs" onClick={() => setPaused((p) => !p)}>
+                    {paused ? <Play size={13} /> : <Pause size={13} />} <span className="hidden sm:inline">{paused ? t('learn.play') : t('learn.pause')}</span>
+                  </button>
+                </div>
+                <div className="absolute inset-0 pt-12">
+                  <SceneHost key={`${lesson.id}-${sceneType}-${replayKey}-${sceneType === lesson.scene ? 'same' : stepIdx}`} type={sceneType} s={sceneProps} paused={paused} label={step.title} />
+                </div>
+              </>
+            )}
           </div>
         </div>
 
@@ -377,6 +395,35 @@ export default function Learn() {
                         {l.text}
                       </div>
                     ))}
+                  </div>
+                )}
+                {step.deeper?.map((d) => (
+                  <details key={d.title} className="arcade-sm group mt-4 p-3 text-[12.5px]">
+                    <summary className="cursor-pointer list-none font-bold">
+                      <span className="chip mr-2 bg-lilac text-[10px] tracking-wider uppercase">{t('learn.deeper')}</span>
+                      {d.title}
+                    </summary>
+                    <div className="mt-2 space-y-2 leading-relaxed text-ink-soft">
+                      {d.body.map((p, i) => (
+                        <p key={i}>
+                          <Rich text={p} />
+                        </p>
+                      ))}
+                    </div>
+                  </details>
+                ))}
+                {stepIdx === total - 1 && lesson.sources && lesson.sources.length > 0 && (
+                  <div className="mt-4 border-t-2 border-line pt-3 text-[11.5px]">
+                    <div className="mb-1 text-[10px] font-bold tracking-widest text-ink-soft uppercase">{t('learn.sources')}</div>
+                    <ul className="space-y-1">
+                      {lesson.sources.map((src) => (
+                        <li key={src.url}>
+                          <a href={src.url} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-2 hover:decoration-ink">
+                            {src.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
                 {stepIdx === total - 1 && lesson.next && (

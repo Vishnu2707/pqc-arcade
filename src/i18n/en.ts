@@ -124,6 +124,8 @@ const en = {
   'search.hint.open': 'open',
   'search.hint.newTab': 'new tab',
   'search.totals': '{l} lessons · {s} steps · {c} concepts',
+  'learn.deeper': 'Go deeper',
+  'learn.sources': 'Sources',
 };
 
 export type Dict = typeof en;

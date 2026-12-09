@@ -12,7 +12,7 @@ const m8: Module = {
       subtitle: 'How your browser is probably already using post-quantum key exchange.',
       minutes: 10,
       level: 'intermediate',
-      scene: 'tls',
+      scene: 'v2-tls',
       learn: [
         'The TLS 1.3 handshake in one picture',
         'Why hybrid (classical + PQ) and not PQ alone',
@@ -27,7 +27,7 @@ const m8: Module = {
           body: [
             'In TLS 1.3 the client opens with a **ClientHello** that already includes a **key share**: today usually an X25519 public key, 32 bytes.',
           ],
-          s: { stage: 1, hybrid: false },
+          s: { beat: 0, mode: 'classical' },
         },
         {
           label: 'ServerHello',
@@ -37,7 +37,7 @@ const m8: Module = {
             'The server replies with its own key share. Both sides compute the X25519 shared secret and derive handshake keys. Everything after this point is encrypted.',
             'Then the server proves its identity with a certificate and a signature.',
           ],
-          s: { stage: 3, hybrid: false },
+          s: { beat: 1, mode: 'classical' },
           stats: [{ label: 'Quantum-safe', value: 'no', tone: 'bad' }],
         },
         {
@@ -48,7 +48,7 @@ const m8: Module = {
             'With **X25519MLKEM768** the client key share holds an ML-KEM-768 encapsulation key **and** an X25519 public key: 1184 + 32 = **1216 bytes**.',
             'The server replies with an ML-KEM ciphertext plus its X25519 share: 1088 + 32 = **1120 bytes**.',
           ],
-          s: { stage: 3, hybrid: true },
+          s: { beat: 0, mode: 'hybrid' },
           stats: [
             { label: 'Client share', value: '1216 B' },
             { label: 'Server share', value: '1120 B' },
@@ -62,7 +62,16 @@ const m8: Module = {
             'Both shared secrets are concatenated (ML-KEM first) and fed into the TLS key schedule. An attacker must break **both** X25519 and ML-KEM to learn the session key.',
             'If a flaw is found in ML-KEM, or in a new implementation of it, X25519 still protects you against today’s attackers. If a CRQC appears, ML-KEM protects you.',
           ],
-          s: { stage: 4, hybrid: true },
+          s: { beat: 1, mode: 'hybrid' },
+          deeper: [
+            {
+              title: 'How the two secrets are combined',
+              body: [
+                'TLS 1.3 treats the hybrid as one group. The client sends $ek_{ML\\text{-}KEM} \\| pk_{X25519}$, the server returns $ct \\| pk\'_{X25519}$, and both compute $ss = ss_{ML\\text{-}KEM} \\| ss_{X25519}$ (64 bytes).',
+                'That concatenation replaces the usual ECDHE input to HKDF-Extract in the key schedule, which also mixes in the transcript hash. Breaking the session key means predicting $ss$, which needs both halves.',
+              ],
+            },
+          ],
           note: {
             title: 'Belt and braces',
             lines: [
@@ -77,10 +86,10 @@ const m8: Module = {
           tag: 'concept',
           title: 'Already the default',
           body: [
-            'Chrome switched to X25519MLKEM768 in late 2024, and Firefox, Safari (iOS 26 and macOS 26), Edge, Cloudflare, OpenSSL 3.5+, BoringSSL, Go 1.24+ and Java followed. A large share of HTTPS traffic now uses it.',
-            'OpenSSH 10.0 (April 2025) made **mlkem768x25519-sha256** its default key exchange.',
+            'Chrome moved from the draft Kyber hybrid to **X25519MLKEM768** in Chrome 131. Apple’s iOS 26, iPadOS 26, macOS Tahoe 26 and visionOS 26 advertise it by default for TLS 1.3. Cloudflare supports it on its edge.',
+            'The IETF published the TLS mechanism as **RFC 10024** in August 2026, with codepoint 0x11EC (4588). OpenSSH 10.0 made **mlkem768x25519-sha256** its default key exchange, and the SSH method is now RFC 10042.',
           ],
-          s: { stage: 5, hybrid: true },
+          s: { beat: 3, mode: 'hybrid' },
           stats: [{ label: 'Codepoint', value: '0x11EC' }],
         },
         {
@@ -89,9 +98,9 @@ const m8: Module = {
           title: 'Signatures are still classical',
           body: [
             'The certificate chain in the handshake is still RSA or ECDSA almost everywhere. That is fine against "harvest now", but must change before a CRQC can forge signatures in real time.',
-            'Post-quantum certificates are harder because of size. Ideas like **Merkle Tree Certificates** are being designed to keep handshakes small.',
+            'Post-quantum certificates are harder because of size. Toggle **PQ certs** in the scene: with ML-DSA-44 the server’s auth flight grows from about 1.5 KB to over 10 KB. The IETF PLANTS working group is drafting **Merkle Tree Certificates** to cut that down.',
           ],
-          s: { stage: 5, hybrid: true, certWarn: true },
+          s: { beat: 2, mode: 'hybrid', pqCerts: true },
         },
         {
           label: 'Recap',
@@ -100,7 +109,7 @@ const m8: Module = {
           body: [
             'X25519MLKEM768 puts ML-KEM-768 next to X25519 in one TLS key share, costing about 2 KB per handshake. It is already the default in major browsers and servers. Signatures are the next frontier.',
           ],
-          s: { stage: 5, hybrid: true },
+          s: { beat: 4, mode: 'hybrid' },
         },
       ],
       quiz: [
@@ -124,6 +133,12 @@ const m8: Module = {
         },
       ],
       next: 'The great migration',
+      sources: [
+        { label: 'RFC 10024: PQ/T hybrid key agreement for TLS 1.3', url: 'https://www.rfc-editor.org/info/rfc10024' },
+        { label: 'Google Security Blog: a new path for Kyber on the web', url: 'https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html' },
+        { label: 'Apple: prepare your network for quantum-secure TLS', url: 'https://support.apple.com/en-gb/122756' },
+        { label: 'OpenSSH release notes', url: 'https://www.openssh.org/releasenotes.html' },
+      ],
     },
     {
       id: 'migration',
@@ -180,8 +195,8 @@ const m8: Module = {
           tag: 'concept',
           title: 'The official clocks',
           body: [
-            'NIST IR 8547 proposes deprecating 112-bit RSA and ECC after **2030** and disallowing them after **2035**. The UK NCSC sets milestones: discovery and planning by **2028**, priority migrations by **2031**, completion by **2035**.',
-            'The NSA’s **CNSA 2.0** wants new national-security systems quantum-safe from 2027 and everything by 2035. The EU roadmap targets high-risk systems by 2030.',
+            'NIST IR 8547 (final, October 2026) deprecates quantum-vulnerable RSA, ECDSA, EdDSA, DH and ECDH after **2030** and disallows them after **2035**. The UK NCSC sets milestones: discovery and a plan by **2028**, priority migrations by **2031**, completion by **2035**.',
+            'The EU coordinated roadmap asks member states to take first steps by the end of **2026** and move high-risk use cases by the end of **2030**. The NSA’s **CNSA 2.0** suite (ML-KEM-1024, ML-DSA-87, LMS and XMSS) sets its own schedule for national security systems.',
           ],
           scene: 'timeline',
           s: {},

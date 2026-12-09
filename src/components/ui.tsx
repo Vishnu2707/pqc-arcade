@@ -1,13 +1,23 @@
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { levelFor } from '../content/badges';
 
-/** tiny inline formatter: **bold** and `code` */
+const Tex = lazy(() => import('./Tex'));
+
+/** tiny inline formatter: **bold**, `code`, $inline maths$ and $$display maths$$ */
 export function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  const parts = text.split(/(\$\$[^$]+\$\$|\$[^$]+\$|\*\*[^*]+\*\*|`[^`]+`)/g);
   return (
     <>
       {parts.map((p, i) =>
-        p.startsWith('**') ? (
+        p.startsWith('$$') ? (
+          <Suspense key={i} fallback={<code>{p.slice(2, -2)}</code>}>
+            <Tex tex={p.slice(2, -2)} block />
+          </Suspense>
+        ) : p.startsWith('$') && p.length > 2 ? (
+          <Suspense key={i} fallback={<code>{p.slice(1, -1)}</code>}>
+            <Tex tex={p.slice(1, -1)} />
+          </Suspense>
+        ) : p.startsWith('**') ? (
           <strong key={i} className="font-bold text-ink">
             {p.slice(2, -2)}
           </strong>

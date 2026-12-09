@@ -21,7 +21,17 @@ export type SceneType =
   | 'mosca'
   | 'rejection'
   | 'inventory'
-  | 'timing';
+  | 'timing'
+  | 'v2-tls'
+  | 'v2-hndl'
+  | 'v2-sdwan'
+  | 'v2-hsm'
+  | 'v2-iot'
+  | 'v2-pki'
+  | 'v2-messaging'
+  | 'v2-lattice'
+  | 'v2-lwe'
+  | 'v2-quantum';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type SceneProps = Record<string, any>;
@@ -50,6 +60,8 @@ export interface Step {
   scene?: SceneType;
   stats?: Stat[];
   note?: NoteCard;
+  /** optional "Go deeper" panels; $...$ is inline maths */
+  deeper?: { title: string; body: string[] }[];
 }
 
 export interface QuizQ {
@@ -71,6 +83,8 @@ export interface Lesson {
   quiz: QuizQ[];
   /** teaser for the next lesson on the last step */
   next?: string;
+  /** checked references shown at the end of the lesson */
+  sources?: { label: string; url: string }[];
 }
 
 export interface Module {

@@ -154,7 +154,8 @@ const m1: Module = {
             'Today Alice and Bob use RSA or elliptic curves to agree on a key, then AES to encrypt. Eve sees only ciphertext.',
             'Breaking that key exchange with a normal computer would take longer than the age of the universe.',
           ],
-          s: { msg: 'patient records', wire: '7f3a…c91e', eve: true, eveReads: 'cannot read', lock: 'key', bobReads: 'patient records', year: '2026' },
+          scene: 'v2-hndl',
+          s: { beat: 0, lane: 'classical' },
           stats: [
             { label: 'Year', value: '2026' },
             { label: 'Eve can read', value: 'no', tone: 'good' },
@@ -168,7 +169,8 @@ const m1: Module = {
             'Storage is cheap. Eve can simply **record** the encrypted traffic, including the key-exchange messages at the start of each session, and put it on a shelf.',
             'Intelligence agencies and well-funded groups are widely assumed to do this for high-value traffic.',
           ],
-          s: { msg: 'patient records', wire: '7f3a…c91e', eve: true, eveReads: 'saving a copy', lock: 'key', store: true, year: '2026' },
+          scene: 'v2-hndl',
+          s: { beat: 1, lane: 'classical' },
           stats: [
             { label: 'Year', value: '2026' },
             { label: 'Archived', value: '1 session', tone: 'warn' },
@@ -180,9 +182,10 @@ const m1: Module = {
           title: 'Years pass',
           body: [
             'The archive grows. Nothing happens for years. The data was safe when it was sent, and it still is, for now.',
-            'Experts disagree on when a quantum computer able to break RSA-2048 will exist, a **cryptographically relevant quantum computer** (CRQC). Surveys of researchers put meaningful odds on the 2030s.',
+            'Experts disagree on when a quantum computer able to break RSA-2048 will exist, a **cryptographically relevant quantum computer** (CRQC). Published estimates vary widely, and nobody can name a date with confidence.',
           ],
-          s: { msg: 'patient records', wire: '7f3a…c91e', eve: true, eveReads: 'waiting', lock: 'key', store: true, year: '2034?' },
+          scene: 'v2-hndl',
+          s: { beat: 2, lane: 'both' },
           stats: [
             { label: 'Year', value: '203x?' },
             { label: 'Archived', value: 'millions', tone: 'warn' },
@@ -196,7 +199,8 @@ const m1: Module = {
             'Once a CRQC exists, Eve runs **Shor’s algorithm** on the recorded key exchange, recovers the session key and decrypts everything she stored.',
             'The patient records from 2026 are now readable. If they still matter, the damage is real, even though the encryption was "fine" when used.',
           ],
-          s: { msg: 'patient records', wire: '7f3a…c91e', eve: true, eveReads: 'patient records', lock: 'broken', store: true, quantum: true, year: '203x' },
+          scene: 'v2-hndl',
+          s: { beat: 3, lane: 'both' },
           stats: [
             { label: 'Year', value: '203x' },
             { label: 'Eve can read', value: 'yes', tone: 'bad' },

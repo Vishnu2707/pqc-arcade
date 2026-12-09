@@ -46,7 +46,8 @@ const m5: Module = {
             'Pick two arrows, called **basis vectors**. Every lattice point is a whole-number combination of them: 2 of the first plus −1 of the second, and so on.',
             'Walk along the arrows in any whole-number amounts and you land on lattice points, never between them.',
           ],
-          s: { basis: 'good', vectors: true },
+          scene: 'v2-lattice',
+          s: { beat: 0, basis: 'good' },
           stats: [{ label: 'Dimensions', value: '2' }],
         },
         {
@@ -67,7 +68,8 @@ const m5: Module = {
             'The same lattice can be described by long, almost parallel arrows. They generate exactly the same points, but they tell you almost nothing about where the short vectors are.',
             'A **good basis** is a secret key. A **bad basis** is a public key. Turning a bad basis into a good one is the hard problem.',
           ],
-          s: { basis: 'bad', vectors: true },
+          scene: 'v2-lattice',
+          s: { beat: 1, basis: 'bad' },
           stats: [{ label: 'Same points', value: 'yes' }],
         },
         {
@@ -78,7 +80,8 @@ const m5: Module = {
             'The **closest vector problem** (CVP): given a target point off the grid, find the nearest lattice point.',
             'With the good basis you can round coefficients and land on the right point. Watch the highlighted answer.',
           ],
-          s: { basis: 'good', vectors: true, target: true, closest: true },
+          scene: 'v2-lattice',
+          s: { beat: 3, basis: 'good' },
         },
         {
           label: 'Bad rounding',
@@ -88,7 +91,8 @@ const m5: Module = {
             'Try the same rounding with the bad basis and you land far away from the true closest point.',
             'That gap is the whole game: the key holder can decode, everyone else gets lost.',
           ],
-          s: { basis: 'bad', vectors: true, target: true, closest: true, round: true },
+          scene: 'v2-lattice',
+          s: { beat: 3, basis: 'bad' },
           stats: [{ label: 'Bad-basis guess', value: 'wrong', tone: 'bad' }],
         },
         {
@@ -99,7 +103,8 @@ const m5: Module = {
             'In 2D any problem is easy. ML-KEM-768 works in **768 dimensions**. The number of nearby points to consider grows exponentially and the best algorithms (like BKZ lattice reduction) still need roughly 2¹⁸⁰ operations or more.',
             'No known quantum algorithm does much better. Lattice problems have been studied since the 1980s and are also behind fully homomorphic encryption.',
           ],
-          s: { basis: 'bad', vectors: false, dims: 768 },
+          scene: 'v2-lattice',
+          s: { beat: 4, basis: 'good', noise: 30 },
           stats: [
             { label: 'Dimensions', value: '768' },
             { label: 'Best known attack', value: '≈2¹⁸⁰+', tone: 'good' },
@@ -206,7 +211,8 @@ const m5: Module = {
             'To encrypt bit m, Bob adds up a random subset of the public equations and adds m × ⌊q/2⌋ to the total. The result looks random to Eve.',
             'Alice knows s, so she can subtract a · s and is left with m × ⌊q/2⌋ plus a small total error. Close to 0 means 0. Close to q/2 means 1.',
           ],
-          s: { noise: true, rows: 4, encrypt: true },
+          scene: 'v2-lwe',
+          s: { beat: 3, sigma: 150 },
           note: {
             title: 'Decrypting',
             lines: [

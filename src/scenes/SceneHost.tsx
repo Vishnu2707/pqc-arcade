@@ -5,7 +5,7 @@ import { CaesarScene, FrequencyScene, HashScene, KeyspaceScene, MessagingScene, 
 import { LatticeScene, LweScene, PaintScene, PeriodScene, QubitScene, StructureScene } from './scenesB';
 import { InventoryScene, KemScene, RejectionScene, SizesScene, TimelineScene, TimingScene, TlsScene, TreeScene } from './scenesC';
 
-const MAP: Record<SceneType, (p: { s: SceneProps }) => React.JSX.Element> = {
+const MAP: Partial<Record<SceneType, (p: { s: SceneProps }) => React.JSX.Element>> = {
   messaging: MessagingScene,
   caesar: CaesarScene,
   frequency: FrequencyScene,
@@ -36,7 +36,7 @@ export default function SceneHost({ type, s, paused, label }: { type: SceneType;
     if (paused) el.pauseAnimations();
     else el.unpauseAnimations();
   }, [paused]);
-  const Comp = MAP[type];
+  const Comp = MAP[type] ?? MAP.lattice!;
   return (
     <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="h-full w-full select-none" role="img" aria-label={label ?? `${type} illustration`}>
       <Comp s={s} />
