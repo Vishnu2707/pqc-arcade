@@ -5,7 +5,7 @@ import { useI18n } from '../i18n';
 import { useProgress } from '../store/progress';
 import { BADGES, BADGE_BY_ID, levelFor } from '../content/badges';
 import { TOTAL_LESSONS, TOTAL_STEPS } from '../content/curriculum';
-import { CHALLENGES } from '../content/challenges';
+import { LABS } from '../content/labs';
 import { BadgeImage } from '../components/BadgeModal';
 import { LevelBar, SectionTitle } from '../components/ui';
 import { decodeRecord, siteUrl } from '../lib/badge';
@@ -48,9 +48,9 @@ export function Profile() {
       </div>
       <div className="mt-5 grid gap-5 md:grid-cols-3">
         {[
-          ['Lessons', Object.keys(state.lessons).length, TOTAL_LESSONS],
-          ['Steps explored', stepsSeen, TOTAL_STEPS],
-          ['Challenges', Object.keys(state.challenges).length, CHALLENGES.length],
+          [t('profile.lessons'), Object.keys(state.lessons).length, TOTAL_LESSONS],
+          [t('profile.steps'), stepsSeen, TOTAL_STEPS],
+          [t('profile.labs'), LABS.filter((l) => state.labs[l.id]?.done).length, LABS.length],
         ].map(([label, n, total]) => (
           <div key={String(label)} className="arcade p-5">
             <div className="flex justify-between text-sm font-bold">

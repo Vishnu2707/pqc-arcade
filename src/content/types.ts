@@ -98,3 +98,48 @@ export interface Module {
   blurb: string;
   lessons: Lesson[];
 }
+
+/* ---------------- labs ---------------- */
+
+interface TaskBase<K extends string> {
+  id: string;
+  kind: K;
+  title: string;
+  prompt: string;
+  /** shown on request; using it costs points */
+  hint: string;
+}
+
+export type SimKind = 'kem-tamper' | 'sig-tamper';
+
+export type Task =
+  | (TaskBase<'quiz'> & { questions: QuizQ[] })
+  | (TaskBase<'compute'> & { answer: number | string; tolerance?: number; unit?: string; why: string })
+  | (TaskBase<'order'> & { items: string[] })
+  | (TaskBase<'match'> & { rows: { left: string; right: string }[] })
+  | (TaskBase<'inspect'> & { columns: string[]; rows: string[][]; answer: number[]; why: string })
+  | (TaskBase<'code'> & { lines: string[]; answer: number[]; why: string })
+  | (TaskBase<'sim'> & { sim: SimKind; questions: QuizQ[] })
+  | (TaskBase<'flag'> & { answer: string; format: string })
+  | (TaskBase<'caesar'> & { cipher: string; answer: string })
+  | (TaskBase<'freq'> & { cipher: string; shift: number })
+  | (TaskBase<'mosca'> & { z: number; systems: { name: string; x: number; y: number }[] })
+  | (TaskBase<'period'> & { a: number; N: number })
+  | (TaskBase<'cvp'> & { rounds: number })
+  | (TaskBase<'lwe'> & { values: number[]; q: number });
+
+export interface Lab {
+  id: string;
+  title: string;
+  /** one line for cards and search */
+  brief: string;
+  /** the story shown in the banner */
+  scenario: string;
+  level: Level;
+  estMinutes: number;
+  /** lessons worth finishing first */
+  prerequisites?: string[];
+  tasks: Task[];
+  badgeId: string;
+  color: Module['color'];
+}

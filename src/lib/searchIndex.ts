@@ -1,6 +1,6 @@
 import { ALL_LESSONS, lessonPath } from '../content/curriculum';
 import { GLOSSARY } from '../content/glossary';
-import { CHALLENGES } from '../content/challenges';
+import { LABS } from '../content/labs';
 import { TOOLS } from '../content/tools';
 import { POSTS } from '../content/blogs';
 import { fuzzy } from './fuzzy';
@@ -63,7 +63,7 @@ export function getIndex() {
   }
   for (const g of GLOSSARY)
     entries.push({ kind: 'concept', id: g.id, title: g.term, sub: g.def, to: lessonPath(g.lesson, g.step ?? 0), aka: g.aka ?? [], body: g.def.toLowerCase(), lessonId: g.lesson });
-  for (const c of CHALLENGES) entries.push({ kind: 'lab', id: c.id, title: c.title, sub: c.blurb, to: `/challenges/${c.id}`, aka: [], body: c.blurb.toLowerCase() });
+  for (const l of LABS) entries.push({ kind: 'lab', id: l.id, title: l.title, sub: l.brief, to: `/challenges/${l.id}`, aka: l.tasks.map((k) => k.title), body: `${l.brief} ${l.scenario}`.toLowerCase() });
   for (const t of TOOLS) entries.push({ kind: 'tool', id: t.id, title: t.title, sub: t.blurb, to: `/sandbox/${t.id}`, aka: t.tags, body: t.blurb.toLowerCase() });
   for (const p of POSTS) entries.push({ kind: 'post', id: p.id, title: p.title, sub: p.summary, to: `/blogs/${p.id}`, aka: p.tags, body: p.summary.toLowerCase() });
   cache = {

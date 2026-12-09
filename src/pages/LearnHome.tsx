@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, Check, Clock, Puzzle, Trophy } from 'lucide-react
 import { useI18n } from '../i18n';
 import { useProgress } from '../store/progress';
 import { ALL_LESSONS, LESSON_BY_ID, MODULES, TOTAL_LESSONS, lessonPath } from '../content/curriculum';
-import { CHALLENGES as LABS } from '../content/challenges';
+import { LABS } from '../content/labs';
 import { LevelBar, TONE_BG } from '../components/ui';
 
 export default function LearnHome() {

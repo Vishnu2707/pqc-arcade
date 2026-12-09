@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ALL_LESSONS, MODULES } from '../content/curriculum';
 import { BADGE_BY_ID, XP } from '../content/badges';
+import { LAB_BY_BADGE, LAB_BY_ID } from '../content/labs';
 import { authConfigured, pullProgress, pushProgress, signIn, signOutUser, watchUser, type SimpleUser } from '../auth/firebase';
 
 export interface EarnedBadge {
@@ -8,6 +9,18 @@ export interface EarnedBadge {
   code: string; // short credential id
   /** sign-in provider that was active when the badge was issued */
   via?: 'github' | 'google' | 'local';
+  /** for lab badges: how many tasks the lab had, and when the last one passed */
+  tasks?: number;
+  done?: string;
+}
+
+export interface LabProgress {
+  /** task id -> date it passed */
+  tasks: Record<string, string>;
+  /** task ids whose hint was opened */
+  hints: string[];
+  /** date every task had passed */
+  done?: string;
 }
 
 export interface ProgressState {
@@ -15,7 +28,9 @@ export interface ProgressState {
   xp: number;
   steps: Record<string, number[]>;
   lessons: Record<string, { at: string; score: number }>;
+  /** solved single-puzzle challenges from before labs existed */
   challenges: Record<string, { at: string }>;
+  labs: Record<string, LabProgress>;
   badges: Record<string, EarnedBadge>;
   /** badges whose criteria are met but which wait for sign-in to be issued */
   pending: string[];
@@ -24,7 +39,7 @@ export interface ProgressState {
   last?: { lesson: string; step: number };
 }
 
-const EMPTY: ProgressState = { v: 1, xp: 0, steps: {}, lessons: {}, challenges: {}, badges: {}, pending: [], streak: { last: '', count: 0 }, name: '' };
+const EMPTY: ProgressState = { v: 1, xp: 0, steps: {}, lessons: {}, challenges: {}, labs: {}, badges: {}, pending: [], streak: { last: '', count: 0 }, name: '' };
 const KEY = 'pqc-arcade-progress';
 
 function load(): ProgressState {
@@ -47,6 +62,15 @@ function credentialCode(badgeId: string) {
   return `PQCA-${badgeId.slice(0, 3).toUpperCase()}-${base}`;
 }
 
+function mergeLabs(a: Record<string, LabProgress> = {}, b: Record<string, LabProgress> = {}) {
+  const out: Record<string, LabProgress> = { ...b };
+  for (const [id, la] of Object.entries(a)) {
+    const lb = out[id];
+    out[id] = lb ? { tasks: { ...lb.tasks, ...la.tasks }, hints: Array.from(new Set([...la.hints, ...lb.hints])), done: la.done ?? lb.done } : la;
+  }
+  return out;
+}
+
 export function merge(a: ProgressState, b: ProgressState): ProgressState {
   const steps: Record<string, number[]> = { ...a.steps };
   for (const [k, v] of Object.entries(b.steps)) steps[k] = Array.from(new Set([...(steps[k] ?? []), ...v])).sort((x, y) => x - y);
@@ -56,6 +80,7 @@ export function merge(a: ProgressState, b: ProgressState): ProgressState {
     steps,
     lessons: { ...b.lessons, ...a.lessons },
     challenges: { ...b.challenges, ...a.challenges },
+    labs: mergeLabs(a.labs, b.labs),
     badges: { ...b.badges, ...a.badges },
     pending: Array.from(new Set([...(a.pending ?? []), ...(b.pending ?? [])])).filter((id) => !a.badges[id] && !b.badges[id]),
     streak: a.streak.last >= b.streak.last ? a.streak : b.streak,
@@ -77,7 +102,8 @@ interface Ctx {
   openBadge: (id: string) => void;
   visitStep: (lessonId: string, step: number) => void;
   completeLesson: (lessonId: string, score: number) => void;
-  completeChallenge: (challengeId: string, badgeId: string) => void;
+  passTask: (labId: string, taskId: string) => void;
+  takeHint: (labId: string, taskId: string) => void;
   setName: (name: string) => void;
   reset: () => void;
   signIn: (p: 'github' | 'google') => Promise<void>;
@@ -161,11 +187,21 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         return { ...s, pending: [...s.pending, badgeId] };
       }
       window.setTimeout(() => setBadgeModal(badgeId), 400);
+      const lab = LAB_BY_BADGE.get(badgeId);
+      const labDone = lab ? s.labs[lab.id]?.done : undefined;
       return {
         ...s,
         name: s.name || u?.name || '',
         pending: s.pending.filter((id) => id !== badgeId),
-        badges: { ...s.badges, [badgeId]: { at: today(), code: credentialCode(badgeId), via: u ? (u.provider === 'unknown' ? 'local' : u.provider) : 'local' } },
+        badges: {
+          ...s.badges,
+          [badgeId]: {
+            at: today(),
+            code: credentialCode(badgeId),
+            via: u ? (u.provider === 'unknown' ? 'local' : u.provider) : 'local',
+            ...(lab ? { tasks: lab.tasks.length, done: labDone ?? today() } : {}),
+          },
+        },
       };
     },
     [toast],
@@ -206,16 +242,30 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [addXp, award],
   );
 
-  const completeChallenge = useCallback(
-    (challengeId: string, badgeId: string) => {
+  // a lab badge is issued only once every task in the lab has passed
+  const passTask = useCallback(
+    (labId: string, taskId: string) => {
+      const lab = LAB_BY_ID.get(labId);
+      if (!lab || !lab.tasks.some((t) => t.id === taskId)) return;
       setState((s) => {
-        if (s.challenges[challengeId]) return award(s, badgeId);
-        const n = addXp({ ...s, challenges: { ...s.challenges, [challengeId]: { at: today() } } }, XP.challenge, `+${XP.challenge} XP`);
-        return award(n, badgeId);
+        const cur = s.labs[labId] ?? { tasks: {}, hints: [] };
+        const tasks = cur.tasks[taskId] ? cur.tasks : { ...cur.tasks, [taskId]: today() };
+        const all = lab.tasks.every((t) => tasks[t.id]);
+        let n: ProgressState = { ...s, labs: { ...s.labs, [labId]: { ...cur, tasks, done: cur.done ?? (all ? today() : undefined) } } };
+        if (all && !cur.done) n = addXp(n, XP.challenge, `+${XP.challenge} XP`);
+        return all ? award(n, lab.badgeId) : n;
       });
     },
     [addXp, award],
   );
+
+  const takeHint = useCallback((labId: string, taskId: string) => {
+    setState((s) => {
+      const cur = s.labs[labId] ?? { tasks: {}, hints: [] };
+      if (cur.hints.includes(taskId)) return s;
+      return { ...s, labs: { ...s.labs, [labId]: { ...cur, hints: [...cur.hints, taskId] } } };
+    });
+  }, []);
 
   const value = useMemo<Ctx>(
     () => ({
@@ -229,7 +279,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       openBadge: (id) => setBadgeModal(id),
       visitStep,
       completeLesson,
-      completeChallenge,
+      passTask,
+      takeHint,
       setName: (name) => setState((s) => ({ ...s, name })),
       reset: () => setState(EMPTY),
       signIn: async (p) => {
@@ -239,7 +290,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         await signOutUser();
       },
     }),
-    [state, user, authReady, toasts, badgeModal, visitStep, completeLesson, completeChallenge],
+    [state, user, authReady, toasts, badgeModal, visitStep, completeLesson, passTask, takeHint],
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
