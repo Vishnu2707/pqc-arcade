@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #f5efe2;
+  --paper-2: #efe7d6;
+  --card: #fffaf0;
+  --ink: #1d1b16;
+  --ink-soft: #5b564b;
+  --line: #d9cfbb;
+  --grid: rgba(29, 27, 22, 0.07);
+  --mint: #b8f0c8;
+  --mint-ink: #12693a;
+  --lilac: #ddd2ff;
+  --lilac-ink: #5b3fc4;
+  --peach: #ffd8bd;
+  --peach-ink: #b4501a;
+  --sky: #cfe4ff;
+  --sky-ink: #1f5fbf;
+  --lemon: #fff0a3;
+  --lemon-ink: #8a6a00;
+  --rose: #ffd0d6;
+  --rose-ink: #b3263a;
+  --shadow: #1d1b16;
+}
+
+.dark {
+  --paper: #13131b;
+  --paper-2: #191923;
+  --card: #1e1e2a;
+  --ink: #eee9dc;
+  --ink-soft: #a9a497;
+  --line: #34344a;
+  --grid: rgba(238, 233, 220, 0.06);
+  --mint: #1f5a3a;
+  --mint-ink: #8ff0b4;
+  --lilac: #3b3270;
+  --lilac-ink: #c8baff;
+  --peach: #5c3420;
+  --peach-ink: #ffb98a;
+  --sky: #1f3a63;
+  --sky-ink: #9cc6ff;
+  --lemon: #4f4517;
+  --lemon-ink: #ffe27a;
+  --rose: #5a2029;
+  --rose-ink: #ff9eac;
+  --shadow: #000000;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-mint: var(--mint);
+  --color-mint-ink: var(--mint-ink);
+  --color-lilac: var(--lilac);
+  --color-lilac-ink: var(--lilac-ink);
+  --color-peach: var(--peach);
+  --color-peach-ink: var(--peach-ink);
+  --color-sky: var(--sky);
+  --color-sky-ink: var(--sky-ink);
+  --color-lemon: var(--lemon);
+  --color-lemon-ink: var(--lemon-ink);
+  --color-rose: var(--rose);
+  --color-rose-ink: var(--rose-ink);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* chunky arcade card: border plus hard offset shadow */
+.arcade {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.arcade-sm {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--shadow);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem;
+  font-weight: 700;
+  background: var(--card);
+  box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--mint);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.12rem 0.6rem;
+  font-size: 12px;
+  font-weight: 600;
+}
+.kbd {
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0 0.3rem;
+  font-size: 10px;
+}
+.paper-grid {
+  background-color: var(--paper-2);
+  background-image:
+    linear-gradient(30deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(150deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 16px;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 6px;
+}
+.prose-arcade p {
+  margin: 0 0 0.9em;
+  line-height: 1.7;
+}
+.prose-arcade h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 1.6em 0 0.5em;
+}
+.prose-arcade ul {
+  list-style: square;
+  padding-left: 1.3em;
+  margin-bottom: 1em;
+}
+.prose-arcade li {
+  margin: 0.25em 0;
+  line-height: 1.6;
+}
+.prose-arcade code {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 0.25em;
+}
+.prose-arcade pre {
+  background: var(--paper-2);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 0.9em;
+  overflow-x: auto;
+  margin-bottom: 1em;
+  font-size: 12.5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

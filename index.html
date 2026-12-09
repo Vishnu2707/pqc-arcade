@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PQC Arcade · Learn post-quantum cryptography by playing</title>
+    <meta name="description" content="Free, interactive, gamified course on post-quantum cryptography: from Caesar ciphers to ML-KEM, ML-DSA, SLH-DSA and hybrid TLS. Earn shareable badges." />
+    <meta property="og:title" content="PQC Arcade" />
+    <meta property="og:description" content="Learn post-quantum cryptography step by step, with animated lessons, challenges and badges." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./og.svg" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        var t = localStorage.getItem('pqc-theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
