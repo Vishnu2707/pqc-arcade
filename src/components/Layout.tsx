@@ -153,11 +153,14 @@ export default function Layout() {
     <div className={`flex min-h-full flex-col ${isLearn ? 'lg:h-full' : ''}`}>
       <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur">
         <div className="flex items-center gap-3 px-4 py-2.5 lg:px-6">
-          <Link to="/" className="flex shrink-0 items-center gap-2" aria-label="PQC Arcade home">
-            <img src="./favicon.svg" alt="" className="h-8 w-8" />
-            <span className="hidden font-pixel text-[13px] leading-none sm:inline">
-              PQC <span className="rounded bg-mint px-1 py-0.5 text-mint-ink">ARCADE</span>
-            </span>
+          <Link to="/" className="flex shrink-0 items-center rounded-lg" aria-label="PQC Arcade">
+            {/* the mark on phones, the full logo from sm up; each in a light and a dark version */}
+            {(['light', 'dark'] as const).map((v) => (
+              <span key={v} className={v === 'light' ? 'contents dark:hidden' : 'hidden dark:contents'}>
+                <img src={`./brand/pqc-arcade-mark-${v}.svg`} alt="PQC Arcade" width={36} height={36} className="h-9 w-9 sm:hidden" />
+                <img src={`./brand/pqc-arcade-logo-${v}.svg`} alt="PQC Arcade" width={84} height={36} className="hidden h-9 w-auto sm:block" />
+              </span>
+            ))}
           </Link>
           <nav className="mx-auto hidden min-w-0 items-center gap-1 overflow-x-auto sm:flex" aria-label="Main">
             {nav.map((n) => (
