@@ -109,15 +109,11 @@ export default function Layout() {
   return (
     <div className={`flex min-h-full flex-col ${isLearn ? 'lg:h-full' : ''}`}>
       <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur">
-        <div className="flex items-center gap-3 px-4 py-2.5 lg:px-6">
+        <div className="flex items-center gap-3 px-4 py-1.5 lg:px-6">
           <Link to="/" className="flex shrink-0 items-center rounded-lg" aria-label="PQC Arcade">
-            {/* the mark on phones, the full logo from sm up; each in a light and a dark version */}
-            {(['light', 'dark'] as const).map((v) => (
-              <span key={v} className={v === 'light' ? 'contents dark:hidden' : 'hidden dark:contents'}>
-                <img src={`./brand/pqc-arcade-mark-${v}.svg`} alt="PQC Arcade" width={36} height={36} className="h-9 w-9 sm:hidden" />
-                <img src={`./brand/pqc-arcade-logo-${v}.svg`} alt="PQC Arcade" width={84} height={36} className="hidden h-9 w-auto sm:block" />
-              </span>
-            ))}
+            {/* pixel wordmark; drawn at 2x its 36x24 grid so every pixel stays sharp */}
+            <img src="./brand/wordmark-light.svg" alt="PQC Arcade" width={72} height={48} className="h-12 w-[72px] dark:hidden" />
+            <img src="./brand/wordmark-dark.svg" alt="PQC Arcade" width={72} height={48} className="hidden h-12 w-[72px] dark:block" />
           </Link>
           <nav className="mx-auto hidden min-w-0 items-center gap-1 overflow-x-auto sm:flex" aria-label="Main">
             {nav.map((n) => (

@@ -243,7 +243,7 @@ export default function Learn() {
   const sceneType = step.scene ?? lesson.scene;
 
   return (
-    <div className="grid lg:h-[calc(100vh-58px)] lg:grid-cols-[270px_minmax(0,1fr)_330px] xl:grid-cols-[290px_minmax(0,1fr)_360px]">
+    <div className="grid lg:h-[calc(100vh-62px)] lg:grid-cols-[270px_minmax(0,1fr)_330px] xl:grid-cols-[290px_minmax(0,1fr)_360px]">
       <div className="hidden min-h-0 lg:flex lg:flex-col">
         <Sidebar current={lesson.id} />
       </div>
