@@ -80,7 +80,7 @@ const relevant = (it) => strong(it.title) || (/quantum/i.test(it.title) && KEYWO
 /** some feeds put the site name into every title */
 function cleanTitle(title, source) {
   const esc = source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return title.replace(new RegExp(`^${esc}\\s*[|:–-]\\s*`, 'i'), '').replace(new RegExp(`\\s*[|–-]\\s*${esc}$`, 'i'), '');
+  return title.replace(new RegExp(`^${esc}\\s*[|:\\u2013-]\\s*`, 'i'), '').replace(new RegExp(`\\s*[|\\u2013-]\\s*${esc}$`, 'i'), '');
 }
 
 const parser = new XMLParser({ ignoreAttributes: false, cdataPropName: '__cdata', processEntities: false });

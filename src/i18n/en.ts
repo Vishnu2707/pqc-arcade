@@ -350,6 +350,22 @@ const en = {
   'blog.kind.research': 'Research',
   'blog.kind.news': 'News',
   'blog.kind.video': 'Video',
+  'dev.portfolio': 'Portfolio',
+  'dev.focus': 'Focus areas',
+  'dev.work': 'Selected work',
+  'dev.oss': 'Open source and community',
+  'dev.disclosures': 'Vulnerability disclosures (all public)',
+  'dev.upstream': 'Upstream engineering',
+  'dev.talks': 'Talks',
+  'dev.research': 'Research areas',
+  'dev.maths': 'Maths notebook',
+  'dev.mathsSub': 'Short statements behind post-quantum cryptography, each with a proof sketch and its source.',
+  'dev.note': 'Note',
+  'dev.statement': 'Statement',
+  'dev.proof': 'Proof sketch',
+  'dev.why': 'Why it matters for PQC:',
+  'dev.openSource': 'PQC Arcade is open source:',
+  'footer.source': 'Source',
 };
 
 export type Dict = typeof en;
