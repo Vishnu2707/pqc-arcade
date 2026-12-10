@@ -9,6 +9,7 @@
     "prebuild": "node scripts/fetch-feeds.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "pretypecheck": "FEEDS_OFFLINE=1 node scripts/fetch-feeds.mjs",
     "typecheck": "tsc --noEmit",
     "feeds": "node scripts/fetch-feeds.mjs",
     "check:links": "node --experimental-strip-types --no-warnings scripts/check-links.mjs"

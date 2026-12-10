@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Clock, ExternalLink, Play, Search, X } from 'lucide-react';
 import { POSTS, POST_BY_ID } from '../content/blogs';
 import { CURATED, type FeedItem, type FeedKind } from '../content/curated';
+import feed from '../content/feed.generated.json';
 import { useI18n } from '../i18n';
 import { Rich, SectionTitle, TONE_BG } from '../components/ui';
 
@@ -53,34 +54,23 @@ const NEW_DAYS = 14;
 const KINDS: (FeedKind | 'all')[] = ['all', 'industry', 'research', 'news', 'video'];
 const PLACEHOLDER_TINT: Record<FeedKind, string> = { industry: 'bg-sky', research: 'bg-lilac', news: 'bg-peach', video: 'bg-rose' };
 
-/** live items from the build-time feed, merged with the curated list */
-function useFeed() {
-  const [live, setLive] = useState<FeedItem[]>([]);
-  useEffect(() => {
-    let on = true;
-    import('../content/feed.generated.json')
-      .then((m) => {
-        const items = (m.default.items ?? []) as { title: string; source: string; kind: FeedKind; url: string; date: string; image: string; excerpt: string; tags: string[] }[];
-        if (on) setLive(items.map((x) => ({ ...x, summary: x.excerpt })));
-      })
-      .catch(() => {});
-    return () => {
-      on = false;
-    };
-  }, []);
-  return useMemo(() => {
-    const seen = new Set<string>();
-    const key = (u: string) => u.replace(/^https?:\/\//, '').split('?')[0].replace(/\/$/, '');
-    return [...CURATED, ...live]
-      .filter((x) => {
-        const k = key(x.url);
-        if (seen.has(k)) return false;
-        seen.add(k);
-        return true;
-      })
-      .sort((a, b) => b.date.localeCompare(a.date));
-  }, [live]);
-}
+const LIVE: FeedItem[] = (feed.items as { title: string; source: string; kind: FeedKind; url: string; date: string; image: string; excerpt: string; tags: string[] }[]).map(
+  (x) => ({ ...x, summary: x.excerpt }),
+);
+
+/** curated items plus the build-time feed, deduped by URL, newest first */
+const ALL: FeedItem[] = (() => {
+  const seen = new Set<string>();
+  const key = (u: string) => u.replace(/^https?:\/\//, '').split('?')[0].replace(/\/$/, '');
+  return [...CURATED, ...LIVE]
+    .filter((x) => {
+      const k = key(x.url);
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    })
+    .sort((a, b) => b.date.localeCompare(a.date));
+})();
 
 function Thumb({ item }: { item: FeedItem }) {
   const [broken, setBroken] = useState(false);
@@ -116,7 +106,7 @@ function FeedCard({ item, onPlay }: { item: FeedItem; onPlay: (i: FeedItem) => v
             {item.date}
           </time>
         </div>
-        <h3 className="mt-1.5 font-display text-[17px] leading-snug font-bold group-hover:underline">{item.title}</h3>
+        <h2 className="mt-1.5 font-display text-[17px] leading-snug font-bold group-hover:underline">{item.title}</h2>
         <p className="mt-2 flex-1 text-[12.5px] text-ink-soft">{item.summary}</p>
         <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
           <span className={`chip ${PLACEHOLDER_TINT[item.kind]}`}>{t(`blog.kind.${item.kind}`)}</span>
@@ -185,7 +175,7 @@ function VideoModal({ item, onClose }: { item: FeedItem; onClose: () => void }) 
 
 export function BlogList() {
   const { t } = useI18n();
-  const all = useFeed();
+  const all = ALL;
   const [kind, setKind] = useState<FeedKind | 'all'>('all');
   const [src, setSrc] = useState<string | null>(null);
   const [q, setQ] = useState('');

@@ -1,21 +1,22 @@
-# PQC Arcade (static)
+# PQC Arcade
 
-A free, browser-only course on post-quantum cryptography. No server, no database. It builds to plain HTML, CSS and JS, so it can be hosted on GitHub Pages, Vercel, Netlify or any static host.
+A free, browser-only course on post-quantum cryptography, live at https://pqcarcade.com. There is no server and no database. It builds to plain HTML, CSS and JS, so any static host works.
 
-- **Learn**: 8 modules, 22 animated step-by-step lessons, from Caesar ciphers to ML-KEM, ML-DSA, SLH-DSA, hybrid TLS and migration. Each lesson ends with a short quiz.
-- **Challenges**: 12 puzzles (crack a cipher, find a period, solve CVP, round LWE noise, order a KEM exchange, triage with Mosca and more). Each one issues a badge.
-- **Sandbox**: real FIPS 203/204/205 algorithms running in the browser via `@noble/post-quantum`, plus an X25519 + ML-KEM-768 hybrid demo and a hash avalanche lab.
-- **Blogs**: explainers and research logs.
-- XP, levels, day streaks, dark and light mode, and UI in English, Spanish, French, German, Portuguese and Hindi. Lesson text is English for now.
+- **Learn**: 13 modules and 46 interactive lessons, from Caesar ciphers to ML-KEM internals, hybrid TLS, IKEv2, implementation attacks, migration planning and QKD. Lessons use live network schematics (packets you can inspect, harvest and replay), a lattice explorer, an LWE noise cloud and a Shor vs Grover view. Each lesson ends with a quiz, and most have "Go deeper" maths panels and a source list.
+- **Challenges**: 12 multi-task labs. Tasks include quizzes, calculations, ordering, matching, finding the weak link, spotting bugs in code, and running real ML-KEM and ML-DSA in the browser to watch tampering fail. A lab badge is issued only when every task is passed.
+- **Sandbox**: 11 tools. KEM, signature and hybrid labs on FIPS 203, 204 and 205, a hash avalanche lab, a 2D lattice playground, an LWE toy, Lamport and Merkle signatures, a TLS handshake size builder, a benchmark bench, a Mosca calculator and an X.509 certificate inspector. Crypto runs in a Web Worker using `@noble/post-quantum`, which has not been independently audited.
+- **Blogs**: curated articles and talks, a live feed rebuilt daily, and our own field notes.
+- XP, levels, streaks, light and dark mode, a command palette search, and UI in English, Spanish, French, German, Portuguese and Hindi. Lesson text is English.
 
 ## Run locally
 
 ```sh
-cd arcade-web
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # output in dist/
 ```
+
+`npm run dev` skips the network feed fetch. `npm run build` fetches it first.
 
 ## Progress and sign-in
 
@@ -55,11 +56,9 @@ The verify page shows what the link encodes: badge, name, date, credential ID an
 
 ## Deploy
 
-**GitHub Pages**: the workflow `.github/workflows/arcade-web-pages.yml` builds `arcade-web/` on every push to `main` that touches it. In the repo settings, set Pages > Source to "GitHub Actions". Add the Firebase values under Settings > Secrets and variables > Actions > Variables.
+**Vercel**: import the repo and add the Firebase variables. `vercel.json` sets the build command (`npm run build`) and the output folder (`dist`).
 
-**Vercel**: import the repo, set the root directory to `arcade-web`, and add the same environment variables. `vercel.json` sets the build command and output folder.
-
-Routing uses the URL hash and a relative base, so the same build works at a domain root or a sub-path.
+Routing uses the URL hash and a relative base, so the same build also works on GitHub Pages, Netlify or a sub-path.
 
 ## Blogs feed and daily rebuild
 
@@ -77,11 +76,13 @@ Without the secret the workflow does nothing and exits cleanly.
 
 ## Adding content
 
-- Lessons: `src/content/m1.ts` to `m8.ts`. Each step picks a scene (`src/scenes/`) and passes props to it.
-- Challenges: `src/content/challenges.ts`. Badges: `src/content/badges.ts`.
-- Blog posts: `src/content/blogs.ts`.
-- UI strings: `src/i18n/`. Missing keys fall back to English.
+- Lessons: `src/content/m1.ts` to `m13.ts`, listed in `curriculum.ts`. Each step picks a scene and passes props to it. Older isometric scenes live in `src/scenes/`, the interactive schematic scenes in `src/scenes/v2/`.
+- Labs: `src/content/labs.ts`. Task views are in `src/labs/`. Badges: `src/content/badges.ts`.
+- Sandbox tools: `src/content/tools.ts` and `src/sandbox/`.
+- Curated articles and videos: `src/content/curated.ts`. Run `npm run check:links` after editing it.
+- Field notes: `src/content/blogs.ts`.
+- UI strings: `src/i18n/`. Add every new key to all six files.
 
 ## Accuracy
 
-Sizes and parameters follow FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). FN-DSA (FIPS 206) and HQC are described as in progress. Timelines follow NIST IR 8547, UK NCSC guidance and CNSA 2.0. Corrections are welcome as issues or pull requests.
+Sizes and parameters follow FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). FN-DSA (FIPS 206) and HQC are described as in progress. Timelines follow NIST IR 8547, UK NCSC guidance, the EU coordinated roadmap and CNSA 2.0. Each lesson lists its sources. Corrections are welcome as issues or pull requests.
