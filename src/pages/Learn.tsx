@@ -238,7 +238,7 @@ export default function Learn() {
   });
 
   const sceneProps = useMemo(() => step?.s ?? {}, [step]);
-  if (!ref || !lesson || !step) return <Navigate to="/" replace />;
+  if (!ref || !lesson || !step) return <Navigate to="/learn" replace />;
   const seen = state.steps[lesson.id] ?? [];
   const levelKey = `level.${lesson.level}` as const;
   const sceneType = step.scene ?? lesson.scene;
