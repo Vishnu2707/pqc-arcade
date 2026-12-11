@@ -3,8 +3,8 @@
   "short_name": "PQC Arcade",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f5efe2",
-  "theme_color": "#f5efe2",
+  "background_color": "#f8f4ea",
+  "theme_color": "#f8f4ea",
   "icons": [
     { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
