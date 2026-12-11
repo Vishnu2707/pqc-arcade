@@ -285,17 +285,7 @@ const es: Partial<Dict> = {
   'dev.focus': 'Áreas de enfoque',
   'dev.work': 'Trabajo destacado',
   'dev.oss': 'Código abierto y comunidad',
-  'dev.disclosures': 'Vulnerabilidades reportadas (todas públicas)',
-  'dev.upstream': 'Contribuciones upstream',
   'dev.talks': 'Charlas',
-  'dev.research': 'Áreas de investigación',
-  'dev.maths': 'Cuaderno de matemáticas',
-  'dev.mathsSub': 'Enunciados breves detrás de la criptografía poscuántica, cada uno con un esbozo de prueba y su fuente.',
-  'dev.note': 'Nota',
-  'dev.statement': 'Enunciado',
-  'dev.proof': 'Esbozo de prueba',
-  'dev.why': 'Por qué importa para la PQC:',
-  'dev.openSource': 'PQC Arcade es de código abierto:',
-  'footer.source': 'Código',
+  'dev.vulns': 'Investigación de vulnerabilidades',
 };
 export default es;

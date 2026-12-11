@@ -157,9 +157,6 @@ export default function Layout() {
             <span>© 2026 PQC Arcade · Built by Vishnu Ajith</span>
             <span>{t('footer.note')}</span>
             <span className="flex gap-4">
-              <a className="underline" href="https://github.com/Vishnu2707/pqc-arcade" target="_blank" rel="noreferrer">
-                {t('footer.source')}
-              </a>
               <Link className="underline" to="/developer">
                 {t('dev.title')}
               </Link>

@@ -285,17 +285,7 @@ const fr: Partial<Dict> = {
   'dev.focus': 'Domaines',
   'dev.work': 'Travaux choisis',
   'dev.oss': 'Open source et communauté',
-  'dev.disclosures': 'Vulnérabilités signalées (toutes publiques)',
-  'dev.upstream': 'Contributions upstream',
   'dev.talks': 'Conférences',
-  'dev.research': 'Thèmes de recherche',
-  'dev.maths': 'Carnet de maths',
-  'dev.mathsSub': 'De courts énoncés derrière la cryptographie post-quantique, chacun avec une esquisse de preuve et sa source.',
-  'dev.note': 'Note',
-  'dev.statement': 'Énoncé',
-  'dev.proof': 'Esquisse de preuve',
-  'dev.why': 'Pourquoi c’est important pour la PQC :',
-  'dev.openSource': 'PQC Arcade est open source :',
-  'footer.source': 'Code source',
+  'dev.vulns': 'Recherche de vulnérabilités',
 };
 export default fr;

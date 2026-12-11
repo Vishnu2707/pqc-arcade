@@ -285,17 +285,7 @@ const hi: Partial<Dict> = {
   'dev.focus': 'मुख्य क्षेत्र',
   'dev.work': 'चुनिंदा काम',
   'dev.oss': 'ओपन सोर्स और समुदाय',
-  'dev.disclosures': 'सुरक्षा खामियों की रिपोर्ट (सभी सार्वजनिक)',
-  'dev.upstream': 'अपस्ट्रीम योगदान',
   'dev.talks': 'वार्ताएँ',
-  'dev.research': 'शोध क्षेत्र',
-  'dev.maths': 'गणित नोटबुक',
-  'dev.mathsSub': 'पोस्ट-क्वांटम क्रिप्टोग्राफ़ी के पीछे के छोटे कथन, हर एक के साथ प्रमाण की रूपरेखा और स्रोत।',
-  'dev.note': 'नोट',
-  'dev.statement': 'कथन',
-  'dev.proof': 'प्रमाण की रूपरेखा',
-  'dev.why': 'PQC के लिए यह क्यों मायने रखता है:',
-  'dev.openSource': 'PQC Arcade ओपन सोर्स है:',
-  'footer.source': 'सोर्स',
+  'dev.vulns': 'सुरक्षा खामियों पर शोध',
 };
 export default hi;

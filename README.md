@@ -87,4 +87,4 @@ Without the secret the workflow does nothing and exits cleanly.
 
 ## Accuracy
 
-Sizes and parameters follow FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). FN-DSA (FIPS 206) and HQC are described as in progress. Timelines follow NIST IR 8547, UK NCSC guidance, the EU coordinated roadmap and CNSA 2.0. Each lesson lists its sources. Corrections are welcome as issues or pull requests.
+Sizes and parameters follow FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). FN-DSA (FIPS 206) and HQC are described as in progress. Timelines follow NIST IR 8547, UK NCSC guidance, the EU coordinated roadmap and CNSA 2.0. Each lesson lists its sources.
