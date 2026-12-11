@@ -27,7 +27,7 @@ export function badgeSvg(b: BadgeDef, opts: { name?: string; date?: string; code
       : '';
   const tasksLine =
     opts.tasks && !locked
-      ? `<rect x="185" y="444" width="230" height="30" rx="15" fill="#fffaf0" stroke="#1d1b16" stroke-width="3"/><text x="300" y="464" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="14" letter-spacing="1.5" fill="#1d1b16">${opts.tasks}/${opts.tasks} TASKS PASSED</text>`
+      ? `<rect x="185" y="444" width="230" height="30" rx="15" fill="#fffaf0" stroke="#1d1b16" stroke-width="3"/><text x="300" y="464" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="700" font-size="14" letter-spacing="1.5" fill="#1d1b16">${esc(String(opts.tasks))}/${esc(String(opts.tasks))} TASKS PASSED</text>`
       : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 600 600">
   <defs>
@@ -86,10 +86,31 @@ export function encodeRecord(r: BadgeRecord) {
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+const str = (v: unknown, max: number, re?: RegExp) => typeof v === 'string' && v.length <= max && (!re || re.test(v));
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Parses a badge link. The payload comes from the URL, so anyone can write one:
+ * check every field's type and size and drop anything unexpected.
+ */
 export function decodeRecord(s: string): BadgeRecord | null {
   try {
+    if (s.length > 2000) return null;
     const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
-    return JSON.parse(decodeURIComponent(escape(atob(b64))));
+    const r = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if (!r || typeof r !== 'object') return null;
+    if (!str(r.b, 40, /^[a-z0-9-]+$/) || !str(r.n, 80) || !str(r.d, 10, DATE) || !str(r.c, 40, /^[A-Za-z0-9-]+$/)) return null;
+    if (r.v !== undefined && !['github', 'google', 'local'].includes(r.v)) return null;
+    const rec: BadgeRecord = { b: r.b, n: r.n, d: r.d, c: r.c, ...(r.v ? { v: r.v } : {}) };
+    if (r.t !== undefined) {
+      if (!Number.isInteger(r.t) || r.t < 1 || r.t > 50) return null;
+      rec.t = r.t;
+    }
+    if (r.f !== undefined) {
+      if (!str(r.f, 10, DATE)) return null;
+      rec.f = r.f;
+    }
+    return rec;
   } catch {
     return null;
   }

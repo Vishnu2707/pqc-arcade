@@ -110,6 +110,16 @@ async function ogImage(url) {
   }
 }
 
+/** feed text is untrusted: keep only absolute http(s) URLs, so a javascript: or data: link never reaches an href */
+function webUrl(u) {
+  try {
+    const x = new URL(u);
+    return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : '';
+  } catch {
+    return '';
+  }
+}
+
 async function main() {
   const cutoff = Date.now() - MAX_AGE_DAYS * 864e5;
   const results = await Promise.allSettled(FEEDS.map(readFeed));
@@ -117,6 +127,8 @@ async function main() {
   results.forEach((r, i) => {
     if (r.status === 'rejected') return console.warn(`feeds: skipped ${FEEDS[i].source} (${r.reason?.message ?? r.reason})`);
     for (const it of r.value) {
+      it.url = webUrl(it.url);
+      it.image = webUrl(it.image ?? '');
       if (!it.title || !it.url || Number.isNaN(+it.date) || +it.date < cutoff) continue;
       if (!relevant(it)) continue;
       items.push(it);
@@ -143,7 +155,7 @@ async function main() {
   for (let i = 0; i < unique.length; i += 6) {
     await Promise.all(
       unique.slice(i, i + 6).map(async (it) => {
-        if (!it.image) it.image = await ogImage(it.url);
+        if (!it.image) it.image = webUrl((await ogImage(it.url)) ?? '');
       }),
     );
   }

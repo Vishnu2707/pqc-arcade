@@ -54,9 +54,11 @@ const NEW_DAYS = 14;
 const KINDS: (FeedKind | 'all')[] = ['all', 'industry', 'research', 'news', 'video'];
 const PLACEHOLDER_TINT: Record<FeedKind, string> = { industry: 'bg-sky', research: 'bg-lilac', news: 'bg-peach', video: 'bg-rose' };
 
+const isWeb = (u: string) => /^https?:\/\//i.test(u);
+
 const LIVE: FeedItem[] = (feed.items as { title: string; source: string; kind: FeedKind; url: string; date: string; image: string; excerpt: string; tags: string[] }[]).map(
   (x) => ({ ...x, summary: x.excerpt }),
-);
+).filter((x) => isWeb(x.url) && (!x.image || isWeb(x.image)));
 
 /** curated items plus the build-time feed, deduped by URL, newest first */
 const ALL: FeedItem[] = (() => {
