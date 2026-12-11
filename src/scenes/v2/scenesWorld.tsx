@@ -634,3 +634,156 @@ export function EverydayScene({ s, paused, label }: V2Props) {
     </SceneShell>
   );
 }
+
+/* ================= Keys and locks: shared key vs public padlock ================= */
+
+function KeyIcon({ x, y, tint = 'lemon', label }: { x: number; y: number; tint?: Tint; label?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(1.7)`}>
+      <circle cx={-10} cy={0} r={8} fill={`var(--${tint})`} stroke="var(--ink)" strokeWidth={2.2} />
+      <circle cx={-10} cy={0} r={2.6} fill="var(--card)" stroke="var(--ink)" strokeWidth={1.6} />
+      <path d="M-2 0 H16 M10 0 V6 M15 0 V5" fill="none" stroke="var(--ink)" strokeWidth={2.4} strokeLinecap="round" />
+      {label && (
+        <text y={24} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--ink)" fontFamily="var(--font-mono)">
+          {label}
+        </text>
+      )}
+    </g>
+  );
+}
+
+function Padlock({ x, y, open, tint = 'sky', label }: { x: number; y: number; open?: boolean; tint?: Tint; label?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(1.7)`}>
+      <path d={open ? 'M-7 -2 V-10 A7 7 0 0 1 7 -10 V-14' : 'M-7 -2 V-10 A7 7 0 0 1 7 -10 V-2'} fill="none" stroke="var(--ink)" strokeWidth={2.6} strokeLinecap="round" />
+      <rect x={-11} y={-3} width={22} height={17} rx={3} fill={`var(--${tint})`} stroke="var(--ink)" strokeWidth={2.2} />
+      <circle cy={4.5} r={2} fill="var(--ink)" />
+      {label && (
+        <text y={30} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--ink)" fontFamily="var(--font-mono)">
+          {label}
+        </text>
+      )}
+    </g>
+  );
+}
+
+function Chest({ x, y, locked, lock }: { x: number; y: number; locked: boolean; lock: 'key' | 'padlock' }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(1.6)`}>
+      <rect x={-20} y={-12} width={44} height={30} rx={4} fill="var(--shadow)" />
+      <rect x={-23} y={-15} width={44} height={30} rx={4} fill="var(--peach)" stroke="var(--ink)" strokeWidth={2.2} />
+      <path d="M-23 -5 H21" stroke="var(--ink)" strokeWidth={2} />
+      {locked ? lock === 'padlock' ? <g transform="scale(0.6)"><Padlock x={-1} y={0} tint="sky" /></g> : <rect x={-6} y={-6} width={10} height={12} rx={2} fill="var(--lemon)" stroke="var(--ink)" strokeWidth={2} /> : null}
+      <text y={34} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--ink)" fontFamily="var(--font-mono)">
+        {locked ? 'locked box' : 'open box'}
+      </text>
+    </g>
+  );
+}
+
+export function KeysScene({ s, paused, label }: V2Props) {
+  const [mode, setMode] = useState<'shared' | 'public'>(s.mode ?? 'shared');
+  const [attacker, setAttacker] = useState<boolean>(s.attacker ?? true);
+  const [courier, setCourier] = useState<boolean>(s.courier ?? false);
+  const shared = mode === 'shared';
+  const beats: Beat[] = shared
+    ? [
+        { label: courier ? 'The key goes by a trusted courier' : 'Alice sends Bob a copy of the key' },
+        { label: 'Alice locks the box with the key' },
+        { label: 'The box crosses the network' },
+        { label: 'Bob opens it with the same key' },
+      ]
+    : [
+        { label: 'Bob sends out an open padlock' },
+        { label: 'Alice snaps the padlock shut on the box' },
+        { label: 'The box crosses the network' },
+        { label: 'Only Bob’s private key opens it' },
+      ];
+  const tl = useTimeline(beats.length, { start: s.beat ?? 0, paused });
+  const sec = useAmbient(paused);
+  const p = (i: number) => beatP(tl, i);
+  const A = { x: 170, y: 230 };
+  const B = { x: 730, y: 230 };
+  const E = { x: 450, y: 390 };
+  const fwd = curve(A, B, -0.1);
+  const back = curve(B, A, 0.1);
+  const tapIn = curve(along(fwd, 0.5), E, 0.15);
+  // Eve opens the box only if she copied a shared key that crossed the network
+  const eveHasKey = shared && attacker && !courier;
+  const t = tl.t;
+  const boxLocked = t >= 2;
+  return (
+    <SceneShell
+      tl={tl}
+      beats={beats}
+      label={label}
+      toolbar={
+        <>
+          <Segmented
+            label="Kind of key"
+            value={mode}
+            onChange={(v) => {
+              setMode(v);
+              tl.seek(0);
+            }}
+            options={[
+              { v: 'shared', label: 'Shared key' },
+              { v: 'public', label: 'Public key' },
+            ]}
+          />
+          <Toggle on={attacker} onClick={() => setAttacker((v) => !v)}>
+            Eve copies traffic
+          </Toggle>
+          {shared && (
+            <Toggle on={courier} onClick={() => setCourier((v) => !v)} title="Deliver the key outside the network">
+              Courier
+            </Toggle>
+          )}
+        </>
+      }
+    >
+      <Wire cv={fwd} />
+      <Stream cv={fwd} sec={sec} n={3} tone="idle" />
+      {attacker && <Wire cv={tapIn} dashed tone="bad" />}
+      <Device kind="person" {...A} label="Alice" tint="mint" />
+      <Device kind="person" {...B} label="Bob" tint="sky" />
+      {attacker && <Device kind="tap" {...E} label="Eve" sub="copies everything" tint="rose" alert />}
+
+      {/* what each person holds */}
+      {shared ? (
+        <>
+          <KeyIcon x={A.x} y={A.y - 100} label="key" />
+          {(t >= 1 || courier) && <KeyIcon x={B.x} y={B.y - 100} label="same key" />}
+          {eveHasKey && t >= 1 && <KeyIcon x={E.x + 110} y={E.y - 10} tint="rose" label="Eve’s copy" />}
+        </>
+      ) : (
+        <>
+          <KeyIcon x={B.x} y={B.y - 100} tint="sky" label="private key" />
+          {t >= 1 && <Padlock x={A.x} y={A.y - 105} open={t < 2} label="Bob’s padlock" />}
+          {attacker && t >= 1 && <Padlock x={E.x + 110} y={E.y - 15} open tint="rose" label="Eve’s copy" />}
+        </>
+      )}
+
+      {/* beat 0: the key or padlock travels */}
+      {shared && !courier && <Packet cv={fwd} p={p(0)} spec={{ label: 'key copy', bytes: 32, tint: 'lemon', tone: attacker ? 'bad' : undefined }} />}
+      {shared && courier && t < 1 && <Tag x={450} y={60}>courier delivers the key by hand</Tag>}
+      {!shared && <Packet cv={back} p={p(0)} spec={{ label: 'open padlock', bytes: 32, tint: 'sky' }} />}
+
+      {/* beat 1 to 3: the box */}
+      {t >= 1 && t < 2 && <Chest x={A.x + 20} y={A.y + 120} locked={t >= 1.5} lock={shared ? 'key' : 'padlock'} />}
+      {t >= 2 && <Packet cv={fwd} p={p(2)} spec={{ label: 'locked box', bytes: 64, tint: 'peach' }} />}
+      {t >= 3 && <Chest x={B.x - 20} y={B.y + 120} locked={false} lock={shared ? 'key' : 'padlock'} />}
+
+      {boxLocked && attacker && (
+        <Tag x={450} y={492} tone={eveHasKey ? 'bad' : 'good'}>
+          {eveHasKey ? 'Eve copied the key, so she opens the box too' : shared ? 'Eve never saw the key: box stays shut' : 'Eve has a padlock, not the key: box stays shut'}
+        </Tag>
+      )}
+      {t >= 3 && (
+        <Tag x={450} y={60} tone="good">
+          {shared ? 'One secret key, held by both sides' : 'Anyone can lock, only Bob can unlock'}
+        </Tag>
+      )}
+    </SceneShell>
+  );
+}

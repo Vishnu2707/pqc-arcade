@@ -8,6 +8,7 @@ const world = () => import('./scenesWorld');
 
 const MAP = {
   'v2-everyday': lazy(() => world().then((m) => ({ default: m.EverydayScene }))),
+  'v2-keys': lazy(() => world().then((m) => ({ default: m.KeysScene }))),
   'v2-tls': lazy(() => net().then((m) => ({ default: m.TlsPathScene }))),
   'v2-hndl': lazy(() => net().then((m) => ({ default: m.HndlScene }))),
   'v2-sdwan': lazy(() => net().then((m) => ({ default: m.SdwanScene }))),

@@ -23,6 +23,7 @@ export type SceneType =
   | 'inventory'
   | 'timing'
   | 'v2-everyday'
+  | 'v2-keys'
   | 'v2-tls'
   | 'v2-hndl'
   | 'v2-sdwan'
