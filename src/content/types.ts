@@ -22,6 +22,7 @@ export type SceneType =
   | 'rejection'
   | 'inventory'
   | 'timing'
+  | 'v2-everyday'
   | 'v2-tls'
   | 'v2-hndl'
   | 'v2-sdwan'

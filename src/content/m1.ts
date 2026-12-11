@@ -7,6 +7,225 @@ const m1: Module = {
   blurb: 'Why secrets matter, who is listening, and why quantum computers change the plan.',
   lessons: [
     {
+      id: 'why-crypto',
+      title: 'Cryptography is everywhere',
+      subtitle: 'Before Alice and Bob: where cryptography already runs your day, and what breaks when it is missing.',
+      minutes: 9,
+      level: 'beginner',
+      scene: 'v2-everyday',
+      learn: [
+        'What cryptography is, in one sentence',
+        'How banks, hospitals, power grids, phone networks, cars and governments rely on it',
+        'The three jobs it does: confidentiality, integrity and authenticity',
+        'Why one weakness in a shared tool reaches every industry at once',
+      ],
+      steps: [
+        {
+          label: 'Your morning',
+          tag: 'setup',
+          title: 'You have used cryptography a dozen times today',
+          body: [
+            'Unlocking your phone, tapping a card for coffee, opening your banking app, reading messages, a car checking for an update overnight. Each of these sent data across networks owned by someone else.',
+            'The scene shows six sectors sharing one internet. Packets flow between them all the time. Click any sector to zoom in, or flip **Crypto off** to see what the same traffic looks like without protection.',
+          ],
+          s: { sector: 'all', crypto: true, attacker: false },
+          stats: [
+            { label: 'Sectors shown', value: '6' },
+            { label: 'Shared network', value: 'yes', tone: 'warn' },
+          ],
+        },
+        {
+          label: 'Definition',
+          tag: 'concept',
+          title: 'What cryptography actually is',
+          body: [
+            'Cryptography is the maths and engineering of keeping information safe while it travels or sits on systems you do not control. NIST describes it as the discipline of turning information into an unreadable form and back again, and of protecting it from undetected change and unauthorised use.',
+            'It is not one product. It is a small set of tools (encryption, hashing, signatures, key exchange) built into almost every piece of software and hardware you use.',
+          ],
+          s: { sector: 'all', crypto: true, attacker: true, beat: 1 },
+          note: {
+            title: 'Three jobs',
+            lines: [
+              { text: 'Confidentiality: only the right people can read it' },
+              { text: 'Integrity: any change is detected' },
+              { text: 'Authenticity: you know who sent it' },
+            ],
+          },
+        },
+        {
+          label: 'Without it',
+          tag: 'try',
+          title: 'Turn it off and watch',
+          body: [
+            'Eve sits on the shared path. With cryptography off, every packet from every sector is readable and editable. Nothing on the wire tells the receiver that anything happened.',
+            'Toggle **Crypto** and **Attacker** in the toolbar. The wires and devices stay the same. Only the maths changes.',
+          ],
+          s: { sector: 'all', crypto: false, attacker: true, beat: 1 },
+          stats: [
+            { label: 'Eve can read', value: 'everything', tone: 'bad' },
+            { label: 'Eve can change', value: 'everything', tone: 'bad' },
+          ],
+        },
+        {
+          label: 'Banking',
+          tag: 'try',
+          title: 'Banking: a £20 coffee must stay £20',
+          body: [
+            'When you tap a card, the chip uses cryptography to create a one-time code (a cryptogram) for that transaction. The bank checks it, so a copied card or a replayed payment fails.',
+            'In the scene, Eve rewrites the payment on its way to the bank. With crypto off the bank pays her. With crypto on the code no longer matches and the payment is rejected. This is **integrity** and **authenticity** at work.',
+          ],
+          s: { sector: 'bank', crypto: true, attacker: true },
+          stats: [
+            { label: 'Main job', value: 'integrity' },
+            { label: 'Tool', value: 'chip cryptogram + TLS' },
+          ],
+        },
+        {
+          label: 'Healthcare',
+          tag: 'try',
+          title: 'Healthcare: secrets that last a lifetime',
+          body: [
+            'Scans, test results and prescriptions move between clinics, labs and cloud systems. Encryption keeps them unreadable to anyone on the path, and encrypted storage protects them at rest.',
+            'Medical records stay sensitive for decades. Remember that: data that must stay secret for a long time is exactly what a future quantum computer threatens.',
+          ],
+          s: { sector: 'health', crypto: true, attacker: true },
+          stats: [
+            { label: 'Main job', value: 'confidentiality' },
+            { label: 'Secret for', value: 'decades', tone: 'warn' },
+          ],
+        },
+        {
+          label: 'Energy',
+          tag: 'try',
+          title: 'Energy: is this command really from the control room?',
+          body: [
+            'Grid operators send commands to substations and read smart meters over radio and wired links. Here the biggest risk is not someone reading a reading. It is someone sending a fake command.',
+            'Flip **Crypto off** and Eve forges "open breaker 7". With authenticated commands the substation checks who sent it and ignores the forgery.',
+          ],
+          s: { sector: 'grid', crypto: false, attacker: true },
+          stats: [
+            { label: 'Main job', value: 'authenticity' },
+            { label: 'Failure looks like', value: 'a blackout', tone: 'bad' },
+          ],
+        },
+        {
+          label: 'Telecom',
+          tag: 'try',
+          title: 'Telecom: your call crosses the air',
+          body: [
+            'A phone call travels by radio to a tower anyone nearby can listen to. Mobile networks use keys stored on your SIM to prove your phone is genuine and to encrypt the radio link. 3GPP, the body that writes mobile standards, specifies this in its 5G security architecture.',
+          ],
+          s: { sector: 'phone', crypto: true, attacker: true },
+          stats: [
+            { label: 'Main jobs', value: 'confidentiality, authenticity' },
+            { label: 'Key lives in', value: 'your SIM' },
+          ],
+        },
+        {
+          label: 'Transport',
+          tag: 'try',
+          title: 'Transport: your car only installs signed software',
+          body: [
+            'Modern cars download software over the air. The carmaker signs each update, and the car checks the signature before installing. Frameworks such as Uptane exist so that a single stolen server does not let attackers push malware to a whole fleet.',
+            'In the scene, Eve swaps the update for malware. With signatures the car refuses it.',
+          ],
+          s: { sector: 'car', crypto: true, attacker: true },
+          stats: [
+            { label: 'Main job', value: 'authenticity' },
+            { label: 'Tool', value: 'digital signature' },
+          ],
+        },
+        {
+          label: 'Government',
+          tag: 'try',
+          title: 'Government: proving the site, and the passport, are real',
+          body: [
+            'When you log in to a tax portal from café Wi-Fi, the site’s certificate proves you reached the real portal, and encryption hides your login from everyone on the network.',
+            'Your passport works the same way. The chip in an e-passport holds data signed by the issuing country, so border systems can detect a forged or altered chip. ICAO Doc 9303 defines this public key infrastructure.',
+          ],
+          s: { sector: 'gov', crypto: true, attacker: true },
+          stats: [
+            { label: 'Main jobs', value: 'confidentiality, authenticity' },
+            { label: 'Tool', value: 'certificates + signatures' },
+          ],
+        },
+        {
+          label: 'Same tools',
+          tag: 'insight',
+          title: 'Six industries, the same few tools',
+          body: [
+            'Look back at each sector. The devices differ, but the tools repeat: encryption for secrecy, hashes and tags for integrity, signatures and certificates for authenticity, and key exchange to set it all up.',
+            'Most key exchange and signatures today use **public-key cryptography**: RSA and elliptic curves. That shared foundation is efficient. It also means one weakness in it reaches every sector at the same time.',
+          ],
+          s: { sector: 'all', crypto: true, attacker: true, beat: 2 },
+          stats: [
+            { label: 'Shared foundation', value: 'RSA, elliptic curves', tone: 'warn' },
+          ],
+        },
+        {
+          label: 'The quantum catch',
+          tag: 'warning',
+          title: 'Why this course exists',
+          body: [
+            'A large enough quantum computer could break RSA and elliptic-curve cryptography. The UK NCSC notes that most traditional public-key algorithms would then be vulnerable. That would hit payments, records, grid control, phone networks, car updates and passports together.',
+            'Worse, data recorded today can be decrypted later. Health and government records that must stay secret for decades are at risk now. In 2024 NIST published the first post-quantum standards to replace the vulnerable algorithms. The rest of this course shows how they work and how systems move to them.',
+          ],
+          s: { sector: 'health', crypto: true, attacker: true, beat: 1 },
+          stats: [
+            { label: 'Threatened', value: 'public-key crypto', tone: 'bad' },
+            { label: 'Fix', value: 'post-quantum standards', tone: 'good' },
+          ],
+        },
+        {
+          label: 'Recap',
+          tag: 'recap',
+          title: 'What you now know',
+          body: [
+            'Cryptography protects information across systems you do not own. It does three jobs: confidentiality, integrity and authenticity. Banking, healthcare, energy, telecom, transport and government all depend on the same few tools, mostly built on public-key cryptography that quantum computers threaten.',
+            'Next, meet the cast every cryptographer uses: Alice, Bob and Eve.',
+          ],
+          s: { sector: 'all', crypto: true, attacker: true, beat: 2 },
+        },
+      ],
+      quiz: [
+        {
+          q: 'A grid operator worries that someone could send a fake "open breaker" command. Which job of cryptography addresses this first?',
+          options: ['Confidentiality', 'Authenticity', 'Compression'],
+          answer: 1,
+          why: 'The danger is a forged sender. Authentication (signatures or MACs) lets the substation reject commands that did not come from the control room.',
+        },
+        {
+          q: 'Why are medical records a special worry for the quantum threat?',
+          options: ['They are very large files', 'They must stay secret for decades, so data recorded today could be decrypted later', 'Hospitals do not use encryption'],
+          answer: 1,
+          why: 'Long-lived secrets can be recorded now and attacked once a capable quantum computer exists.',
+        },
+        {
+          q: 'What does a car do with a signed over-the-air update?',
+          options: ['Decrypts it with the owner’s password', 'Checks the signature and refuses the update if it fails', 'Sends it back to the carmaker'],
+          answer: 1,
+          why: 'The signature proves the update came from the carmaker and was not changed on the way.',
+        },
+        {
+          q: 'Why would breaking RSA and elliptic curves affect so many industries at once?',
+          options: ['They all use the same few public-key algorithms', 'They all share one server', 'They all use the same passwords'],
+          answer: 0,
+          why: 'Key exchange and signatures across sectors are built on the same public-key foundations.',
+        },
+      ],
+      next: 'Meet Alice, Bob and Eve, the cast every cryptographer uses.',
+      sources: [
+        { label: 'NIST CSRC glossary: cryptography', url: 'https://csrc.nist.gov/glossary/term/cryptography' },
+        { label: 'EMVCo: EMV contact chip', url: 'https://www.emvco.com/emv-technologies/emv-contact-chip/' },
+        { label: '3GPP TS 33.501: 5G security architecture', url: 'https://portal.3gpp.org/desktopmodules/Specifications/SpecificationDetails.aspx?specificationId=3169' },
+        { label: 'NIST IR 7628 Rev. 1: smart grid cybersecurity', url: 'https://csrc.nist.gov/pubs/ir/7628/r1/final' },
+        { label: 'Uptane: secure software updates for vehicles', url: 'https://uptane.org/' },
+        { label: 'ICAO Doc 9303: machine readable travel documents', url: 'https://www.icao.int/publications/doc-series/doc-9303' },
+        { label: 'NCSC: next steps in preparing for post-quantum cryptography', url: 'https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography' },
+        { label: 'NIST: first three finalized post-quantum standards (2024)', url: 'https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards' },
+      ],
+    },
+    {
       id: 'alice-bob-eve',
       title: 'Alice, Bob and Eve',
       subtitle: 'Every message you send crosses wires you do not own. Meet the cast that every cryptographer uses.',

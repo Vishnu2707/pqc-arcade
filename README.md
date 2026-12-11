@@ -2,7 +2,7 @@
 
 A free, browser-only course on post-quantum cryptography, live at https://pqcarcade.com. There is no server and no database. It builds to plain HTML, CSS and JS, so any static host works.
 
-- **Learn**: 13 modules and 46 interactive lessons, from Caesar ciphers to ML-KEM internals, hybrid TLS, IKEv2, implementation attacks, migration planning and QKD. Lessons use live network schematics (packets you can inspect, harvest and replay), a lattice explorer, an LWE noise cloud and a Shor vs Grover view. Each lesson ends with a quiz, and most have "Go deeper" maths panels and a source list.
+- **Learn**: 13 modules and 47 interactive lessons. The course opens with where cryptography already runs banking, healthcare, energy, telecom, transport and government, then goes from Caesar ciphers to ML-KEM internals, hybrid TLS, IKEv2, implementation attacks, migration planning and QKD. Lessons use live network schematics (packets you can inspect, harvest and replay), a lattice explorer, an LWE noise cloud and a Shor vs Grover view. Each lesson ends with a quiz, and most have "Go deeper" maths panels and a source list.
 - **Challenges**: 12 multi-task labs. Tasks include quizzes, calculations, ordering, matching, finding the weak link, spotting bugs in code, and running real ML-KEM and ML-DSA in the browser to watch tampering fail. A lab badge is issued only when every task is passed.
 - **Sandbox**: 11 tools. KEM, signature and hybrid labs on FIPS 203, 204 and 205, a hash avalanche lab, a 2D lattice playground, an LWE toy, Lamport and Merkle signatures, a TLS handshake size builder, a benchmark bench, a Mosca calculator and an X.509 certificate inspector. Crypto runs in a Web Worker using `@noble/post-quantum`, which has not been independently audited.
 - **Blogs**: curated articles and talks, a live feed rebuilt daily, and our own field notes.
@@ -59,6 +59,8 @@ The verify page shows what the link encodes: badge, name, date, credential ID an
 **Vercel**: import the repo and add the Firebase variables. `vercel.json` sets the build command (`npm run build`) and the output folder (`dist`).
 
 Routing uses the URL hash and a relative base, so the same build also works on GitHub Pages, Netlify or a sub-path.
+
+`vercel.json` also sets security headers: a Content Security Policy, `nosniff`, `frame-ancestors 'none'`, a strict referrer policy and HSTS. The policy allows Firebase sign-in from `*.firebaseapp.com` and `*.web.app`. If your Firebase auth domain is a custom domain, add it to `frame-src`. Other hosts do not read `vercel.json`, so set equivalent headers there.
 
 ## Blogs feed and daily rebuild
 
