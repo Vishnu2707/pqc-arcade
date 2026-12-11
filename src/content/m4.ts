@@ -2,10 +2,165 @@ import type { Module } from './types';
 
 const m4: Module = {
   id: 'quantum',
-  title: 'Quantum Computers',
+  title: 'Why Quantum Computers Matter',
   color: 'sky',
   blurb: 'What qubits really do, how Shor finds periods, and what stays safe.',
   lessons: [
+    {
+      id: 'harvest-now',
+      title: 'Harvest Now, Decrypt Later',
+      subtitle: 'Eve does not need a quantum computer today. She only needs a hard drive and patience.',
+      minutes: 9,
+      level: 'beginner',
+      scene: 'messaging',
+      learn: [
+        'What "harvest now, decrypt later" means',
+        'Which data is at risk today',
+        "Mosca's inequality for deciding when to act",
+      ],
+      steps: [
+        {
+          label: 'Today',
+          tag: 'setup',
+          title: 'Encrypted and safe, for now',
+          body: [
+            'Today Alice and Bob use RSA or elliptic curves to agree on a key, then AES to encrypt. Eve sees only ciphertext.',
+            'Breaking that key exchange with a normal computer would take longer than the age of the universe.',
+          ],
+          scene: 'v2-hndl',
+          s: { beat: 0, lane: 'classical' },
+          stats: [
+            { label: 'Year', value: '2026' },
+            { label: 'Eve can read', value: 'no', tone: 'good' },
+          ],
+        },
+        {
+          label: 'Record',
+          tag: 'warning',
+          title: 'Eve keeps a copy',
+          body: [
+            'Storage is cheap. Eve can simply **record** the encrypted traffic, including the key-exchange messages at the start of each session, and put it on a shelf.',
+            'Intelligence agencies and well-funded groups are widely assumed to do this for high-value traffic.',
+          ],
+          scene: 'v2-hndl',
+          s: { beat: 1, lane: 'classical' },
+          stats: [
+            { label: 'Year', value: '2026' },
+            { label: 'Archived', value: '1 session', tone: 'warn' },
+          ],
+        },
+        {
+          label: 'Wait',
+          tag: 'concept',
+          title: 'Years pass',
+          body: [
+            'The archive grows. Nothing happens for years. The data was safe when it was sent, and it still is, for now.',
+            'Experts disagree on when a quantum computer able to break RSA-2048 will exist, a **cryptographically relevant quantum computer** (CRQC). Published estimates vary widely, and nobody can name a date with confidence.',
+          ],
+          scene: 'v2-hndl',
+          s: { beat: 2, lane: 'both' },
+          stats: [
+            { label: 'Year', value: '203x?' },
+            { label: 'Archived', value: 'millions', tone: 'warn' },
+          ],
+        },
+        {
+          label: 'Decrypt',
+          tag: 'warning',
+          title: 'Then the lock opens',
+          body: [
+            'Once a CRQC exists, Eve runs **Shor’s algorithm** on the recorded key exchange, recovers the session key and decrypts everything she stored.',
+            'The patient records from 2026 are now readable. If they still matter, the damage is real, even though the encryption was "fine" when used.',
+          ],
+          scene: 'v2-hndl',
+          s: { beat: 3, lane: 'both' },
+          stats: [
+            { label: 'Year', value: '203x' },
+            { label: 'Eve can read', value: 'yes', tone: 'bad' },
+          ],
+        },
+        {
+          label: 'Mosca',
+          tag: 'concept',
+          title: "Mosca's inequality",
+          body: [
+            'Michele Mosca gave a simple test. Let **x** be how long your data must stay secret, **y** how long it takes you to migrate, and **z** how long until a CRQC exists.',
+            'If **x + y > z**, you already have a problem: data you send before migrating will still be sensitive when it can be broken.',
+          ],
+          scene: 'mosca',
+          s: { x: 10, y: 6, z: 12 },
+          note: {
+            title: 'x + y > z ?',
+            lines: [
+              { text: 'x  shelf life of the data: 10 years' },
+              { text: 'y  time to migrate: 6 years' },
+              { text: 'z  time to a CRQC: 12 years (guess)' },
+              { text: '16 > 12: start now', tone: 'bad' },
+            ],
+          },
+          deeper: [
+            {
+              title: 'A worked example',
+              body: [
+                'A hospital keeps records that must stay private for $x = 25$ years. Its migration will take $y = 5$ years. Suppose a CRQC arrives in $z = 15$ years.',
+                '$x + y = 30 > 15$: records sent today would still be sensitive for 15 years after they become breakable. The hospital should start now, and protect new traffic first.',
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Not all data',
+          tag: 'insight',
+          title: 'Who should worry most',
+          body: [
+            'A chat about lunch does not matter in ten years. Health records, state secrets, long-lived trade secrets, identity data and anything that must stay private for decades does.',
+            'Signatures are different: a forged signature is only useful while it is trusted, so **key exchange is the urgent part**. That is why browsers switched key exchange to post-quantum first.',
+          ],
+          scene: 'mosca',
+          s: { x: 25, y: 6, z: 12 },
+          stats: [
+            { label: 'Most urgent', value: 'key exchange', tone: 'warn' },
+            { label: 'Next', value: 'signatures' },
+          ],
+        },
+        {
+          label: 'Recap',
+          tag: 'recap',
+          title: 'Record now, read later',
+          body: [
+            'Traffic encrypted with RSA or elliptic curves can be stored today and broken later. If **x + y > z** for your data, the migration to post-quantum key exchange is already late.',
+            'Before we fix it, we need to see how encryption works in the first place. Back to basics: secret codes.',
+          ],
+          s: { msg: 'patient records', wire: 'ML-KEM protected', eve: true, eveReads: 'still cannot read', lock: 'quantum', store: true, quantum: true, year: '203x' },
+          stats: [{ label: 'With PQC', value: 'safe', tone: 'good' }],
+        },
+      ],
+      quiz: [
+        {
+          q: 'Your data must stay secret for 15 years and migration takes 5. A CRQC might arrive in 12. What does Mosca say?',
+          options: ['You are fine', 'Act now: 20 > 12', 'Only signatures matter'],
+          answer: 1,
+          why: 'x + y = 20, which is larger than z = 12.',
+        },
+        {
+          q: 'Why was key exchange migrated before signatures in browsers?',
+          options: ['Signatures are already quantum-safe', 'Recorded key exchanges can be broken later; signatures only matter while trusted', 'Key exchange is cheaper'],
+          answer: 1,
+          why: 'Harvested traffic can be decrypted later, but a signature forged in 2035 cannot change a 2026 handshake.',
+        },
+        {
+          q: 'What does CRQC stand for?',
+          options: ['Certified random quantum cipher', 'Cryptographically relevant quantum computer', 'Classical replacement for quantum crypto'],
+          answer: 1,
+          why: 'A quantum computer large and reliable enough to break RSA or ECC.',
+        },
+      ],
+      next: 'Qubits without the hype',
+      sources: [
+        { label: 'NCSC: timelines for migration to PQC', url: 'https://www.ncsc.gov.uk/guidance/pqc-migration-timelines' },
+        { label: 'Gidney 2025: RSA-2048 with less than a million noisy qubits', url: 'https://arxiv.org/abs/2505.15917' },
+      ],
+    },
     {
       id: 'qubits',
       title: 'Qubits Without the Hype',

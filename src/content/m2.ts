@@ -2,7 +2,7 @@ import type { Module } from './types';
 
 const m2: Module = {
   id: 'secret-codes',
-  title: 'Secret Codes',
+  title: 'How Secret Codes Work',
   color: 'lilac',
   blurb: 'Ciphers, keys, brute force and hash functions. The building blocks everything else stands on.',
   lessons: [

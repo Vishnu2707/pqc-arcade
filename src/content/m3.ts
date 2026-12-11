@@ -2,7 +2,7 @@ import type { Module } from './types';
 
 const m3: Module = {
   id: 'public-keys',
-  title: 'Public Keys',
+  title: 'Sharing Secrets With Strangers',
   color: 'mint',
   blurb: 'Key exchange, RSA and digital signatures: the tools quantum computers threaten.',
   lessons: [

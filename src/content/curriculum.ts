@@ -1,4 +1,5 @@
 import m1 from './m1';
+import everyday from './everyday';
 import m2 from './m2';
 import m3 from './m3';
 import m4 from './m4';
@@ -13,7 +14,7 @@ import m12 from './m12';
 import m13 from './m13';
 import type { Lesson, Module } from './types';
 
-export const MODULES: Module[] = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13];
+export const MODULES: Module[] = [m1, everyday, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13];
 
 export interface LessonRef {
   lesson: Lesson;
