@@ -101,7 +101,7 @@ export default function Layout() {
     if (!isLearn) window.scrollTo(0, 0);
   }, [loc.pathname, isLearn]);
   const nav = [
-    { to: '/', label: t('nav.learn'), icon: BookOpen, bg: 'bg-mint' },
+    { to: '/learn', label: t('nav.learn'), icon: BookOpen, bg: 'bg-mint' },
     { to: '/challenges', label: t('nav.challenges'), icon: Puzzle, bg: 'bg-lilac' },
     { to: '/sandbox', label: t('nav.sandbox'), icon: FlaskConical, bg: 'bg-sky' },
     { to: '/blogs', label: t('nav.blogs'), icon: Newspaper, bg: 'bg-peach' },
@@ -110,10 +110,10 @@ export default function Layout() {
     <div className={`flex min-h-full flex-col ${isLearn ? 'lg:h-full' : ''}`}>
       <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/95 backdrop-blur">
         <div className="flex items-center gap-3 px-4 py-1.5 lg:px-6">
-          <Link to="/" className="flex shrink-0 items-center rounded-lg" aria-label="PQC Arcade">
-            {/* pixel wordmark; drawn at 2x its 36x24 grid so every pixel stays sharp */}
-            <img src="./brand/wordmark-light.svg" alt="PQC Arcade" width={72} height={48} className="h-12 w-[72px] dark:hidden" />
-            <img src="./brand/wordmark-dark.svg" alt="PQC Arcade" width={72} height={48} className="hidden h-12 w-[72px] dark:block" />
+          <Link to="/" className="ml-1.5 flex shrink-0 items-center rounded-lg sm:ml-3" aria-label="PQC Arcade">
+            {/* pixel wordmark; drawn at 1.75x its 36x24 grid; crispEdges keeps the pixels square */}
+            <img src="./brand/wordmark-light.svg" alt="PQC Arcade" width={63} height={42} className="h-[42px] w-[63px] dark:hidden" />
+            <img src="./brand/wordmark-dark.svg" alt="PQC Arcade" width={63} height={42} className="hidden h-[42px] w-[63px] dark:block" />
           </Link>
           <nav className="mx-auto hidden min-w-0 items-center gap-1 overflow-x-auto sm:flex" aria-label="Main">
             {nav.map((n) => (
@@ -122,7 +122,7 @@ export default function Layout() {
                 to={n.to}
                 className={({ isActive }) =>
                   `flex items-center gap-1.5 rounded-xl border-2 px-2.5 py-1.5 text-xs font-bold whitespace-nowrap transition md:px-3.5 md:text-sm ${
-                    (n.to === '/' ? learnActive : isActive) ? `${n.bg} border-ink shadow-[3px_3px_0_var(--shadow)]` : 'border-transparent hover:border-line'
+                    (n.to === '/learn' ? learnActive : isActive) ? `${n.bg} border-ink shadow-[3px_3px_0_var(--shadow)]` : 'border-transparent hover:border-line'
                   }`
                 }
               >
@@ -169,7 +169,7 @@ export default function Layout() {
       )}
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t-2 border-ink bg-paper sm:hidden" aria-label="Main mobile">
         {nav.map((n) => (
-          <NavLink key={n.to} to={n.to} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[10px] font-bold ${(n.to === '/' ? learnActive : isActive) ? n.bg : ''}`}>
+          <NavLink key={n.to} to={n.to} className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[10px] font-bold ${(n.to === '/learn' ? learnActive : isActive) ? n.bg : ''}`}>
             <n.icon size={18} />
             {n.label}
           </NavLink>
